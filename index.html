@@ -97,7 +97,8 @@
       .form-grid { grid-template-columns: 1fr; }
     }
     .field { display: flex; flex-direction: column; gap: 6px; }
-    .field.full { grid-column: 1 / -1; }
+    .field.full, .divider.full { grid-column: 1 / -1; }
+    .hero h1 { text-wrap: balance; }
 
     label {
       font-size: 13px;
@@ -466,8 +467,8 @@
 </header>
 
 <div class="hero">
-  <h1>Are you leaving money on the table<br>every year <span>without knowing it?</span></h1>
-  <p>S-corp owners who don't have an Accountable Plan pay for home office, mileage, and phone out of pocket — with after-tax dollars. See exactly how much yours is costing you.</p>
+  <h1>Are you leaving money on the table every year <span>without knowing it?</span></h1>
+  <p>S-corp owners who don't have an Accountable Plan pay for home office, mileage, and phone out of pocket, with after-tax dollars. See exactly how much yours is costing you.</p>
 </div>
 
 <div class="main">
@@ -493,7 +494,7 @@
         </div>
         <div class="field full">
           <div id="biz-pct-display" class="computed-pct" style="display:none">
-            Business use percentage: <strong id="biz-pct-val">0%</strong> &nbsp;—&nbsp; this applies to all home expenses below.
+            Business use percentage: <strong id="biz-pct-val">0%</strong>. This applies to all home expenses below.
           </div>
         </div>
 
@@ -640,7 +641,7 @@
       <div class="total-block">
         <div class="total-label">Annual reimbursable amount</div>
         <div class="total-amount" id="r-total">$0</div>
-        <div class="total-sublabel">This is what your S-corp could pay you — tax-free — each year.</div>
+        <div class="total-sublabel">This is what your S corp could pay you, tax-free, each year.</div>
       </div>
 
       <div class="savings-block">
@@ -709,7 +710,7 @@
   <!-- CTA -->
   <div class="cta-card">
     <h3>Ready to stop leaving this money behind?</h3>
-    <p>Setting up an Accountable Plan is a one-afternoon project. Let's make sure yours is done correctly — and that you're capturing every dollar you're entitled to.</p>
+    <p>Setting up an Accountable Plan is a one-afternoon project. Let's make sure yours is done correctly, and that you're capturing every dollar you're entitled to.</p>
     <a href="https://mycpapro.com/services/s-corp-tax-planning" class="cta-btn">Work with Laura</a>
   </div>
 
