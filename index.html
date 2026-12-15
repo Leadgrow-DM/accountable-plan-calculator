@@ -369,6 +369,74 @@
       box-shadow: 0 6px 20px rgba(0,0,0,0.2);
     }
 
+    .payroll-block {
+      margin-top: 12px;
+      padding: 14px 24px;
+      border-radius: 12px;
+      border: 1.5px dashed rgba(255,255,255,0.18);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .payroll-text { font-size: 13px; color: #dfe5ee; line-height: 1.5; }
+    .payroll-text strong { color: #ffffff; display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 2px; }
+    .payroll-text label { display: flex; align-items: center; gap: 8px; margin-top: 8px; cursor: pointer; color: #dfe5ee; font-size: 12px; font-weight: 400; text-transform: none; letter-spacing: 0; }
+    .payroll-amount { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 22px; color: #ffffff; white-space: nowrap; }
+
+    /* EMAIL CAPTURE */
+    .email-card {
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.09);
+      padding: 28px;
+      margin-bottom: 24px;
+      border-top: 5px solid #B3A276;
+    }
+    .email-card h3 { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 20px; color: #1F2536; margin-bottom: 6px; }
+    .email-card p { font-size: 14px; color: #4a5568; margin-bottom: 18px; line-height: 1.6; }
+    .email-row { display: grid; grid-template-columns: 1fr 1.4fr auto; gap: 10px; }
+    .email-row input {
+      border: 1.5px solid #dde2ea; border-radius: 10px; padding: 13px 14px;
+      font-size: 15px; font-family: 'Open Sans', sans-serif; color: #1F2536;
+    }
+    .email-row input:focus { outline: none; border-color: #F04923; }
+    .email-btn {
+      background: #F04923; color: #ffffff; border: none; border-radius: 10px;
+      font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 14px;
+      padding: 13px 22px; cursor: pointer; white-space: nowrap;
+    }
+    .email-btn:hover { background: #d63d1a; }
+    .email-note { font-size: 12px; color: #5b6676; margin-top: 10px; }
+    .email-msg { margin-top: 14px; font-size: 14px; font-weight: 600; color: #1F2536; display: none; }
+    @media (max-width: 640px) { .email-row { grid-template-columns: 1fr; } }
+
+    /* NEXT STEPS */
+    .steps-card {
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.09);
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+    .steps-card .card-header h2 { color: #ffffff; }
+    .step {
+      display: flex; gap: 16px; padding: 18px 28px;
+      border-bottom: 1px solid #eef0f4; align-items: flex-start;
+    }
+    .step:last-child { border-bottom: none; }
+    .step-num {
+      flex: 0 0 34px; height: 34px; border-radius: 50%;
+      background: #1F2536; color: #B3A276;
+      font-family: 'Montserrat', sans-serif; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .step h4 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 15px; color: #1F2536; margin-bottom: 4px; }
+    .step p { font-size: 14px; color: #4a5568; line-height: 1.55; }
+    .step a.step-link { display: inline-block; margin-top: 8px; color: #F04923; font-weight: 700; text-decoration: none; font-size: 14px; }
+    .step a.step-link:hover { text-decoration: underline; }
+    .step .soon { display: inline-block; margin-top: 8px; font-size: 13px; color: #5b6676; font-style: italic; }
+
     /* DISCLAIMER */
     .disclaimer {
       text-align: center;
@@ -582,6 +650,59 @@
         </div>
         <div class="savings-amount" id="r-savings">$0</div>
       </div>
+
+      <div class="payroll-block">
+        <div class="payroll-text">
+          <strong>Plus, compared with paying it as salary</strong>
+          If you'd otherwise pay yourself this money as extra salary, a reimbursement also avoids payroll tax (Social Security and Medicare).
+          <label><input type="checkbox" id="over-wage-base"> My salary is already above the Social Security wage base</label>
+        </div>
+        <div class="payroll-amount" id="r-payroll">$0</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EMAIL CAPTURE -->
+  <div class="email-card" id="email-card">
+    <h3>Email me my results and the free kit</h3>
+    <p>Get your numbers, a plan template, and a monthly expense report you can start using this month.</p>
+    <form id="email-form" novalidate>
+      <div class="email-row">
+        <input type="text" id="first-name" placeholder="First name" autocomplete="given-name" required>
+        <input type="email" id="email" placeholder="Email address" autocomplete="email" required>
+        <button type="submit" class="email-btn">Send it to me</button>
+      </div>
+      <div class="email-note">You'll also get Laura's tax tips for business owners. Unsubscribe anytime.</div>
+      <div class="email-msg" id="email-msg"></div>
+    </form>
+  </div>
+
+  <!-- NEXT STEPS -->
+  <div class="steps-card">
+    <div class="card-header"><h2>Your Next Steps</h2></div>
+    <div class="step">
+      <div class="step-num">1</div>
+      <div>
+        <h4>Adopt a written accountable plan</h4>
+        <p>Your company signs it once. It sets the rules for what gets reimbursed and how.</p>
+        <span class="kit-link" data-kit="template">Download the plan template</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div>
+        <h4>Turn in an expense report each month</h4>
+        <p>List your costs, attach receipts, and log your miles. The company pays you back, separate from payroll. <span id="r-monthly-line"></span></p>
+        <span class="kit-link" data-kit="report">Download the expense report (Excel)</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div>
+        <h4>Have it set up right</h4>
+        <p>Laura's team helps S corp owners set up accountable plans, reasonable salary, and the rest of their tax plan.</p>
+        <a class="step-link" href="https://mycpapro.com/services/s-corp-tax-planning">See how Laura works with S corp owners &rarr;</a>
+      </div>
     </div>
   </div>
 
@@ -589,7 +710,7 @@
   <div class="cta-card">
     <h3>Ready to stop leaving this money behind?</h3>
     <p>Setting up an Accountable Plan is a one-afternoon project. Let's make sure yours is done correctly — and that you're capturing every dollar you're entitled to.</p>
-    <a href="#" class="cta-btn">Book a Strategy Call with Laura</a>
+    <a href="https://mycpapro.com/services/s-corp-tax-planning" class="cta-btn">Work with Laura</a>
   </div>
 
   <p class="disclaimer">This calculator provides estimates for educational purposes only and does not constitute tax or accounting advice. Actual reimbursable amounts depend on your specific situation. Consult a qualified CPA before implementing an Accountable Plan. &copy; 2026 MyCPAPro.</p>
@@ -601,7 +722,18 @@
 </footer>
 
 <script>
+  // ===== Settings for Daniel =====
+  // FORM_ENDPOINT: the GoHighLevel (or other) webhook that receives the email form.
+  //   Leave blank and the form shows a "not connected yet" message instead of sending.
+  // KIT_LINKS: download links for the plan template and the Excel expense report.
+  const FORM_ENDPOINT = '';
+  const KIT_LINKS = { template: '', report: '' };
+  // =================================
+
   const MILEAGE_RATE = 0.76;
+  const FICA_FULL = 0.153;   // employer + employee Social Security and Medicare
+  const FICA_MEDICARE = 0.029; // Medicare only, above the Social Security wage base
+  let lastResults = {};
   let taxRate = 0.32;
 
   function val(id) {
@@ -648,6 +780,10 @@
 
     const total = homeReimb + phoneReimb + internetReimb + mileageReimb;
     const savings = total * taxRate;
+    const overBase = document.getElementById('over-wage-base').checked;
+    const payroll = total * (overBase ? FICA_MEDICARE : FICA_FULL);
+    lastResults = { home: homeReimb, phone: phoneReimb, internet: internetReimb, mileage: mileageReimb,
+                    total: total, monthly: total / 12, savings: savings, payroll: payroll, bracket: taxRate };
 
     document.getElementById('r-home').textContent = fmt(homeReimb);
     document.getElementById('r-phone').textContent = fmt(phoneReimb);
@@ -655,6 +791,9 @@
     document.getElementById('r-mileage').textContent = fmt(mileageReimb);
     document.getElementById('r-total').textContent = fmt(total);
     document.getElementById('r-savings').textContent = fmt(savings);
+    document.getElementById('r-payroll').textContent = fmt(payroll);
+    document.getElementById('r-monthly-line').textContent = total > 0
+      ? 'Based on your numbers, that\'s about ' + fmt(total / 12) + ' a month.' : '';
   }
 
   // Slider sync
@@ -680,6 +819,59 @@
   // All number inputs
   document.querySelectorAll('input[type="number"]').forEach(input => {
     input.addEventListener('input', calculate);
+  });
+
+  document.getElementById('over-wage-base').addEventListener('change', calculate);
+
+  // Kit links: real links when set, "coming soon" otherwise
+  document.querySelectorAll('.kit-link').forEach(el => {
+    const url = KIT_LINKS[el.dataset.kit];
+    if (url) {
+      const a = document.createElement('a');
+      a.className = 'step-link'; a.href = url; a.textContent = el.textContent + ' \u2192';
+      el.replaceWith(a);
+    } else {
+      el.className = 'soon'; el.textContent = el.textContent + ' (link coming soon)';
+    }
+  });
+
+  // Email form
+  document.getElementById('email-form').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const msg = document.getElementById('email-msg');
+    const name = document.getElementById('first-name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    msg.style.display = 'block';
+    if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      msg.style.color = '#F04923';
+      msg.textContent = 'Please enter your first name and a valid email address.';
+      return;
+    }
+    if (!FORM_ENDPOINT) {
+      msg.style.color = '#5b6676';
+      msg.textContent = 'Preview only: this form isn\'t connected yet, so nothing was sent.';
+      return;
+    }
+    try {
+      const r = Math.round;
+      await fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          first_name: name, email: email, source: 'Accountable Plan Calculator',
+          annual_reimbursement: r(lastResults.total), monthly_reimbursement: r(lastResults.monthly),
+          income_tax_savings: r(lastResults.savings), payroll_tax_savings: r(lastResults.payroll),
+          home_office: r(lastResults.home), phone: r(lastResults.phone),
+          internet: r(lastResults.internet), mileage: r(lastResults.mileage)
+        })
+      });
+      msg.style.color = '#1F2536';
+      msg.textContent = 'Done! Check your inbox for your results and the kit.';
+      this.querySelector('button').disabled = true;
+    } catch (err) {
+      msg.style.color = '#F04923';
+      msg.textContent = 'Something went wrong. Please try again.';
+    }
   });
 
   // Initial calculation
