@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accountable Plan Calculator | MyCPAPro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background: #f5f5f3;
+      color: #1F2536;
+      min-height: 100vh;
+    }
+
+    /* HEADER */
+    header {
+      background: #1F2536;
+      padding: 24px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo-text {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+      color: #ffffff;
+      letter-spacing: 0.5px;
+    }
+    .logo-text span { color: #F04923; }
+
+    /* HERO */
+    .hero {
+      background: #1F2536;
+      padding: 48px 32px 56px;
+      text-align: center;
+    }
+    .hero h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: clamp(26px, 5vw, 42px);
+      color: #ffffff;
+      line-height: 1.2;
+      max-width: 720px;
+      margin: 0 auto 16px;
+    }
+    .hero h1 span { color: #F04923; }
+    .hero p {
+      font-size: 17px;
+      color: #b0b8c8;
+      max-width: 560px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* MAIN LAYOUT */
+    .main {
+      max-width: 900px;
+      margin: -28px auto 0;
+      padding: 0 20px 60px;
+    }
+
+    /* CARD */
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.09);
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+    .card-header {
+      background: #F04923;
+      padding: 14px 28px;
+    }
+    .card-header h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: #ffffff;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+    .card-body {
+      padding: 28px 28px 24px;
+    }
+
+    /* FORM GRID */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px 28px;
+    }
+    @media (max-width: 600px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+
+    label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #4a5568;
+      letter-spacing: 0.3px;
+    }
+    .field-note {
+      font-size: 12px;
+      color: #8a95a3;
+      margin-top: 2px;
+    }
+
+    .input-wrap {
+      display: flex;
+      align-items: center;
+      border: 1.5px solid #dde2ea;
+      border-radius: 8px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .input-wrap:focus-within { border-color: #F04923; }
+    .input-prefix, .input-suffix {
+      padding: 0 12px;
+      background: #f7f8fa;
+      color: #6b7280;
+      font-size: 14px;
+      font-weight: 600;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      border-right: 1.5px solid #dde2ea;
+      white-space: nowrap;
+    }
+    .input-suffix {
+      border-right: none;
+      border-left: 1.5px solid #dde2ea;
+    }
+    input[type="number"] {
+      flex: 1;
+      border: none;
+      outline: none;
+      padding: 0 12px;
+      font-size: 15px;
+      font-family: 'Open Sans', sans-serif;
+      color: #1F2536;
+      height: 44px;
+      background: transparent;
+      -moz-appearance: textfield;
+    }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; }
+
+    /* PERCENTAGE SLIDER */
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    input[type="range"] {
+      flex: 1;
+      -webkit-appearance: none;
+      height: 6px;
+      border-radius: 4px;
+      background: #dde2ea;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #F04923;
+      cursor: pointer;
+      box-shadow: 0 1px 4px rgba(240,73,35,0.35);
+    }
+    .slider-val {
+      min-width: 44px;
+      text-align: right;
+      font-weight: 700;
+      font-size: 14px;
+      color: #F04923;
+    }
+
+    /* BIZ USE PERCENT LABEL */
+    .biz-use-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    /* COMPUTED DISPLAY */
+    .computed-pct {
+      background: #fff8f6;
+      border: 1.5px solid #fad5cb;
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 14px;
+      color: #1F2536;
+    }
+    .computed-pct strong { color: #F04923; font-size: 18px; }
+
+    /* DIVIDER */
+    .divider {
+      border: none;
+      border-top: 1px solid #eef0f3;
+      margin: 8px 0 20px;
+    }
+
+    /* TAX BRACKET */
+    .bracket-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 500px) {
+      .bracket-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .bracket-btn {
+      padding: 10px 4px;
+      border: 2px solid #dde2ea;
+      border-radius: 8px;
+      background: #ffffff;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: #6b7280;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+    }
+    .bracket-btn:hover { border-color: #F04923; color: #F04923; }
+    .bracket-btn.active {
+      background: #F04923;
+      border-color: #F04923;
+      color: #ffffff;
+    }
+
+    /* RESULTS */
+    .results-card {
+      background: #1F2536;
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.15);
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+    .results-header {
+      padding: 20px 28px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .results-header h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: #B3A276;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+    .results-body { padding: 24px 28px 28px; }
+
+    .result-rows { margin-bottom: 24px; }
+    .result-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      font-size: 14px;
+    }
+    .result-row:last-child { border-bottom: none; }
+    .result-label { color: #8fa3b8; }
+    .result-value {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      color: #ffffff;
+      font-size: 15px;
+    }
+
+    .total-block {
+      background: rgba(240,73,35,0.12);
+      border: 1.5px solid rgba(240,73,35,0.35);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 16px;
+    }
+    .total-label {
+      font-size: 13px;
+      color: #B3A276;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .total-amount {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: clamp(32px, 6vw, 48px);
+      color: #F04923;
+      line-height: 1;
+    }
+    .total-sublabel {
+      font-size: 13px;
+      color: #8fa3b8;
+      margin-top: 6px;
+    }
+
+    .savings-block {
+      background: rgba(179,162,118,0.1);
+      border: 1.5px solid rgba(179,162,118,0.3);
+      border-radius: 12px;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .savings-text {
+      font-size: 13px;
+      color: #8fa3b8;
+      line-height: 1.5;
+    }
+    .savings-text strong { color: #B3A276; display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 2px; }
+    .savings-amount {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 26px;
+      color: #B3A276;
+      white-space: nowrap;
+    }
+
+    /* CTA */
+    .cta-card {
+      background: #F04923;
+      border-radius: 16px;
+      padding: 32px 28px;
+      text-align: center;
+    }
+    .cta-card h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 22px;
+      color: #ffffff;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+    .cta-card p {
+      font-size: 15px;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+    .cta-btn {
+      display: inline-block;
+      background: #ffffff;
+      color: #F04923;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+      padding: 16px 36px;
+      border-radius: 50px;
+      text-decoration: none;
+      letter-spacing: 0.3px;
+      transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    }
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    }
+
+    /* DISCLAIMER */
+    .disclaimer {
+      text-align: center;
+      font-size: 12px;
+      color: #9aa3af;
+      max-width: 640px;
+      margin: 24px auto 0;
+      line-height: 1.6;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #1F2536;
+      padding: 24px 32px;
+      text-align: center;
+      font-size: 13px;
+      color: #5a6680;
+      margin-top: 40px;
+    }
+    footer a { color: #B3A276; text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo-text">My<span>CPA</span>Pro</div>
+</header>
+
+<div class="hero">
+  <h1>Are you leaving money on the table<br>every year <span>without knowing it?</span></h1>
+  <p>S-corp owners who don't have an Accountable Plan pay for home office, mileage, and phone out of pocket — with after-tax dollars. See exactly how much yours is costing you.</p>
+</div>
+
+<div class="main">
+
+  <!-- HOME OFFICE -->
+  <div class="card">
+    <div class="card-header"><h2>Home Office</h2></div>
+    <div class="card-body">
+      <div class="form-grid">
+        <div class="field">
+          <label for="sqft-total">Total home square footage</label>
+          <div class="input-wrap">
+            <input type="number" id="sqft-total" placeholder="2,400" min="0">
+            <div class="input-suffix">sq ft</div>
+          </div>
+        </div>
+        <div class="field">
+          <label for="sqft-office">Dedicated office square footage</label>
+          <div class="input-wrap">
+            <input type="number" id="sqft-office" placeholder="200" min="0">
+            <div class="input-suffix">sq ft</div>
+          </div>
+        </div>
+        <div class="field full">
+          <div id="biz-pct-display" class="computed-pct" style="display:none">
+            Business use percentage: <strong id="biz-pct-val">0%</strong> &nbsp;—&nbsp; this applies to all home expenses below.
+          </div>
+        </div>
+
+        <hr class="divider full" style="margin-top:4px">
+
+        <div class="field">
+          <label for="mortgage">Monthly mortgage or rent</label>
+          <div class="input-wrap">
+            <div class="input-prefix">$</div>
+            <input type="number" id="mortgage" placeholder="3,200" min="0">
+            <div class="input-suffix">/mo</div>
+          </div>
+          <div class="field-note">Include principal + interest, or full rent amount</div>
+        </div>
+        <div class="field">
+          <label for="utilities">Monthly utilities</label>
+          <div class="input-wrap">
+            <div class="input-prefix">$</div>
+            <input type="number" id="utilities" placeholder="350" min="0">
+            <div class="input-suffix">/mo</div>
+          </div>
+          <div class="field-note">Electric, gas, water combined</div>
+        </div>
+        <div class="field">
+          <label for="insurance">Annual homeowner's insurance</label>
+          <div class="input-wrap">
+            <div class="input-prefix">$</div>
+            <input type="number" id="insurance" placeholder="1,800" min="0">
+            <div class="input-suffix">/yr</div>
+          </div>
+        </div>
+        <div class="field">
+          <label for="repairs">Annual repairs &amp; maintenance</label>
+          <div class="input-wrap">
+            <div class="input-prefix">$</div>
+            <input type="number" id="repairs" placeholder="2,000" min="0">
+            <div class="input-suffix">/yr</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHONE & INTERNET -->
+  <div class="card">
+    <div class="card-header"><h2>Phone &amp; Internet</h2></div>
+    <div class="card-body">
+      <div class="form-grid">
+        <div class="field">
+          <label for="phone">Monthly cell phone bill</label>
+          <div class="input-wrap">
+            <div class="input-prefix">$</div>
+            <input type="number" id="phone" placeholder="120" min="0">
+            <div class="input-suffix">/mo</div>
+          </div>
+        </div>
+        <div class="field">
+          <div class="biz-use-label">
+            <label>Business use</label>
+            <span class="slider-val" id="phone-pct-val">75%</span>
+          </div>
+          <div class="slider-row">
+            <input type="range" id="phone-pct" min="10" max="100" value="75" step="5">
+          </div>
+        </div>
+        <div class="field">
+          <label for="internet">Monthly internet bill</label>
+          <div class="input-wrap">
+            <div class="input-prefix">$</div>
+            <input type="number" id="internet" placeholder="90" min="0">
+            <div class="input-suffix">/mo</div>
+          </div>
+        </div>
+        <div class="field">
+          <div class="biz-use-label">
+            <label>Business use</label>
+            <span class="slider-val" id="internet-pct-val">80%</span>
+          </div>
+          <div class="slider-row">
+            <input type="range" id="internet-pct" min="10" max="100" value="80" step="5">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MILEAGE -->
+  <div class="card">
+    <div class="card-header"><h2>Business Mileage</h2></div>
+    <div class="card-body">
+      <div class="form-grid">
+        <div class="field">
+          <label for="miles">Business miles per year</label>
+          <div class="input-wrap">
+            <input type="number" id="miles" placeholder="8,000" min="0">
+            <div class="input-suffix">miles</div>
+          </div>
+          <div class="field-note">Current IRS rate: 76 cents/mile (effective July 1, 2026)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAX BRACKET -->
+  <div class="card">
+    <div class="card-header"><h2>Your Federal Tax Bracket</h2></div>
+    <div class="card-body">
+      <p style="font-size:13px;color:#6b7280;margin-bottom:16px">Used to estimate your annual tax savings. Select your approximate federal marginal rate.</p>
+      <div class="bracket-grid">
+        <button class="bracket-btn" data-rate="0.22">22%</button>
+        <button class="bracket-btn" data-rate="0.24">24%</button>
+        <button class="bracket-btn active" data-rate="0.32">32%</button>
+        <button class="bracket-btn" data-rate="0.35">35%</button>
+        <button class="bracket-btn" data-rate="0.37">37%</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="results-card">
+    <div class="results-header">
+      <h2>Your Results</h2>
+    </div>
+    <div class="results-body">
+      <div class="result-rows">
+        <div class="result-row">
+          <span class="result-label">Home office reimbursement</span>
+          <span class="result-value" id="r-home">$0</span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Cell phone reimbursement</span>
+          <span class="result-value" id="r-phone">$0</span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Internet reimbursement</span>
+          <span class="result-value" id="r-internet">$0</span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Mileage reimbursement</span>
+          <span class="result-value" id="r-mileage">$0</span>
+        </div>
+      </div>
+
+      <div class="total-block">
+        <div class="total-label">Annual reimbursable amount</div>
+        <div class="total-amount" id="r-total">$0</div>
+        <div class="total-sublabel">This is what your S-corp could pay you — tax-free — each year.</div>
+      </div>
+
+      <div class="savings-block">
+        <div class="savings-text">
+          <strong>Estimated annual tax savings</strong>
+          These reimbursements are tax-free to you and deductible to your business. Based on your selected bracket.
+        </div>
+        <div class="savings-amount" id="r-savings">$0</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-card">
+    <h3>Ready to stop leaving this money behind?</h3>
+    <p>Setting up an Accountable Plan is a one-afternoon project. Let's make sure yours is done correctly — and that you're capturing every dollar you're entitled to.</p>
+    <a href="#" class="cta-btn">Book a Strategy Call with Laura</a>
+  </div>
+
+  <p class="disclaimer">This calculator provides estimates for educational purposes only and does not constitute tax or accounting advice. Actual reimbursable amounts depend on your specific situation. Consult a qualified CPA before implementing an Accountable Plan. &copy; 2026 MyCPAPro.</p>
+
+</div>
+
+<footer>
+  <a href="https://mycpapro.com">mycpapro.com</a> &nbsp;&middot;&nbsp; Laura Dohanes, CPA
+</footer>
+
+<script>
+  const MILEAGE_RATE = 0.76;
+  let taxRate = 0.32;
+
+  function val(id) {
+    return parseFloat(document.getElementById(id).value) || 0;
+  }
+
+  function fmt(n) {
+    return '$' + Math.round(n).toLocaleString('en-US');
+  }
+
+  function calculate() {
+    const sqftTotal = val('sqft-total');
+    const sqftOffice = val('sqft-office');
+    const bizPct = (sqftTotal > 0 && sqftOffice > 0 && sqftOffice <= sqftTotal)
+      ? sqftOffice / sqftTotal : 0;
+
+    // Show/hide business use percentage display
+    const pctDisplay = document.getElementById('biz-pct-display');
+    if (bizPct > 0) {
+      pctDisplay.style.display = 'block';
+      document.getElementById('biz-pct-val').textContent = (bizPct * 100).toFixed(1) + '%';
+    } else {
+      pctDisplay.style.display = 'none';
+    }
+
+    // Home office
+    const annualMortgage = val('mortgage') * 12;
+    const annualUtilities = val('utilities') * 12;
+    const annualInsurance = val('insurance');
+    const annualRepairs = val('repairs');
+    const totalHomeExpenses = annualMortgage + annualUtilities + annualInsurance + annualRepairs;
+    const homeReimb = totalHomeExpenses * bizPct;
+
+    // Phone
+    const phonePct = val('phone-pct') / 100;
+    const phoneReimb = val('phone') * 12 * phonePct;
+
+    // Internet
+    const internetPct = val('internet-pct') / 100;
+    const internetReimb = val('internet') * 12 * internetPct;
+
+    // Mileage
+    const mileageReimb = val('miles') * MILEAGE_RATE;
+
+    const total = homeReimb + phoneReimb + internetReimb + mileageReimb;
+    const savings = total * taxRate;
+
+    document.getElementById('r-home').textContent = fmt(homeReimb);
+    document.getElementById('r-phone').textContent = fmt(phoneReimb);
+    document.getElementById('r-internet').textContent = fmt(internetReimb);
+    document.getElementById('r-mileage').textContent = fmt(mileageReimb);
+    document.getElementById('r-total').textContent = fmt(total);
+    document.getElementById('r-savings').textContent = fmt(savings);
+  }
+
+  // Slider sync
+  document.getElementById('phone-pct').addEventListener('input', function() {
+    document.getElementById('phone-pct-val').textContent = this.value + '%';
+    calculate();
+  });
+  document.getElementById('internet-pct').addEventListener('input', function() {
+    document.getElementById('internet-pct-val').textContent = this.value + '%';
+    calculate();
+  });
+
+  // Tax bracket buttons
+  document.querySelectorAll('.bracket-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.bracket-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+      taxRate = parseFloat(this.dataset.rate);
+      calculate();
+    });
+  });
+
+  // All number inputs
+  document.querySelectorAll('input[type="number"]').forEach(input => {
+    input.addEventListener('input', calculate);
+  });
+
+  // Initial calculation
+  calculate();
+</script>
+</body>
+</html>
