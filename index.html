@@ -1,899 +1,343 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Accountable Plan Calculator | MyCPAPro</title>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: 'Open Sans', sans-serif;
-      background: #f5f5f3;
-      color: #1F2536;
-      min-height: 100vh;
-    }
-
-    /* HEADER */
-    header {
-      background: #1F2536;
-      padding: 24px 32px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .logo-text {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 800;
-      font-size: 20px;
-      color: #ffffff;
-      letter-spacing: 0.5px;
-    }
-    .logo-text span { color: #F04923; }
-
-    /* HERO */
-    .hero {
-      background: #1F2536;
-      padding: 48px 32px 56px;
-      text-align: center;
-    }
-    .hero h1 {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 800;
-      font-size: clamp(26px, 5vw, 42px);
-      color: #ffffff;
-      line-height: 1.2;
-      max-width: 720px;
-      margin: 0 auto 16px;
-    }
-    .hero h1 span { color: #F04923; }
-    .hero p {
-      font-size: 17px;
-      color: #e4e8ef;
-      max-width: 560px;
-      margin: 0 auto;
-      line-height: 1.6;
-    }
-
-    /* MAIN LAYOUT */
-    .main {
-      max-width: 900px;
-      margin: -28px auto 0;
-      padding: 0 20px 60px;
-    }
-
-    /* CARD */
-    .card {
-      background: #ffffff;
-      border-radius: 16px;
-      box-shadow: 0 4px 24px rgba(0,0,0,0.09);
-      overflow: hidden;
-      margin-bottom: 24px;
-    }
-    .card-header {
-      background: #F04923;
-      padding: 14px 28px;
-    }
-    .card-header h2 {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 700;
-      font-size: 14px;
-      color: #ffffff;
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
-    }
-    .card-body {
-      padding: 28px 28px 24px;
-    }
-
-    /* FORM GRID */
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px 28px;
-    }
-    @media (max-width: 600px) {
-      .form-grid { grid-template-columns: 1fr; }
-    }
-    .field { display: flex; flex-direction: column; gap: 6px; }
-    .field.full, .divider.full { grid-column: 1 / -1; }
-    .hero h1 { text-wrap: balance; }
-    input::placeholder { color: #7a8494; }
-    .locked { display: inline-block; margin-top: 8px; font-size: 13px; color: #2d3748; font-weight: 600; }
-    .locked a { color: #F04923; }
-
-    label {
-      font-size: 13px;
-      font-weight: 600;
-      color: #2d3748;
-      letter-spacing: 0.3px;
-    }
-    .field-note {
-      font-size: 12px;
-      color: #2d3748;
-      margin-top: 2px;
-    }
-
-    .input-wrap {
-      display: flex;
-      align-items: center;
-      border: 1.5px solid #dde2ea;
-      border-radius: 8px;
-      overflow: hidden;
-      transition: border-color 0.2s;
-    }
-    .input-wrap:focus-within { border-color: #F04923; }
-    .input-prefix, .input-suffix {
-      padding: 0 12px;
-      background: #f7f8fa;
-      color: #2d3748;
-      font-size: 14px;
-      font-weight: 600;
-      height: 44px;
-      display: flex;
-      align-items: center;
-      border-right: 1.5px solid #dde2ea;
-      white-space: nowrap;
-    }
-    .input-suffix {
-      border-right: none;
-      border-left: 1.5px solid #dde2ea;
-    }
-    input[type="number"] {
-      flex: 1;
-      border: none;
-      outline: none;
-      padding: 0 12px;
-      font-size: 15px;
-      font-family: 'Open Sans', sans-serif;
-      color: #1F2536;
-      height: 44px;
-      background: transparent;
-      -moz-appearance: textfield;
-    }
-    input[type="number"]::-webkit-inner-spin-button,
-    input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; }
-
-    /* PERCENTAGE SLIDER */
-    .slider-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    input[type="range"] {
-      flex: 1;
-      -webkit-appearance: none;
-      height: 6px;
-      border-radius: 4px;
-      background: #dde2ea;
-      outline: none;
-      cursor: pointer;
-    }
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: #F04923;
-      cursor: pointer;
-      box-shadow: 0 1px 4px rgba(240,73,35,0.35);
-    }
-    .slider-val {
-      min-width: 44px;
-      text-align: right;
-      font-weight: 700;
-      font-size: 14px;
-      color: #F04923;
-    }
-
-    /* BIZ USE PERCENT LABEL */
-    .biz-use-label {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-    }
-
-    /* COMPUTED DISPLAY */
-    .computed-pct {
-      background: #fff8f6;
-      border: 1.5px solid #fad5cb;
-      border-radius: 8px;
-      padding: 12px 16px;
-      font-size: 14px;
-      color: #1F2536;
-    }
-    .computed-pct strong { color: #F04923; font-size: 18px; }
-
-    /* DIVIDER */
-    .divider {
-      border: none;
-      border-top: 1px solid #eef0f3;
-      margin: 8px 0 20px;
-    }
-
-    /* TAX BRACKET */
-    .bracket-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 8px;
-    }
-    @media (max-width: 500px) {
-      .bracket-grid { grid-template-columns: repeat(3, 1fr); }
-    }
-    .bracket-btn {
-      padding: 10px 4px;
-      border: 2px solid #dde2ea;
-      border-radius: 8px;
-      background: #ffffff;
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 700;
-      font-size: 14px;
-      color: #2d3748;
-      cursor: pointer;
-      text-align: center;
-      transition: all 0.15s;
-    }
-    .bracket-btn:hover { border-color: #F04923; color: #F04923; }
-    .bracket-btn.active {
-      background: #F04923;
-      border-color: #F04923;
-      color: #ffffff;
-    }
-
-    /* RESULTS */
-    .results-card {
-      background: #1F2536;
-      border-radius: 16px;
-      box-shadow: 0 4px 24px rgba(0,0,0,0.15);
-      overflow: hidden;
-      margin-bottom: 24px;
-    }
-    .results-header {
-      padding: 20px 28px;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-    }
-    .results-header h2 {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 700;
-      font-size: 14px;
-      color: #B3A276;
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
-    }
-    .results-body { padding: 24px 28px 28px; }
-
-    .result-rows { margin-bottom: 24px; }
-    .result-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 0;
-      border-bottom: 1px solid rgba(255,255,255,0.06);
-      font-size: 14px;
-    }
-    .result-row:last-child { border-bottom: none; }
-    .result-label { color: #dfe5ee; }
-    .result-value {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 700;
-      color: #ffffff;
-      font-size: 15px;
-    }
-
-    .total-block {
-      background: rgba(240,73,35,0.12);
-      border: 1.5px solid rgba(240,73,35,0.35);
-      border-radius: 12px;
-      padding: 20px 24px;
-      margin-bottom: 16px;
-    }
-    .total-label {
-      font-size: 13px;
-      color: #B3A276;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-    .total-amount {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 800;
-      font-size: clamp(32px, 6vw, 48px);
-      color: #F04923;
-      line-height: 1;
-    }
-    .total-sublabel {
-      font-size: 13px;
-      color: #dfe5ee;
-      margin-top: 6px;
-    }
-
-    .savings-block {
-      background: rgba(179,162,118,0.1);
-      border: 1.5px solid rgba(179,162,118,0.3);
-      border-radius: 12px;
-      padding: 16px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .savings-text {
-      font-size: 13px;
-      color: #dfe5ee;
-      line-height: 1.5;
-    }
-    .savings-text strong { color: #B3A276; display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 2px; }
-    .savings-amount {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 800;
-      font-size: 26px;
-      color: #B3A276;
-      white-space: nowrap;
-    }
-
-    /* CTA */
-    .cta-card {
-      background: #F04923;
-      border-radius: 16px;
-      padding: 32px 28px;
-      text-align: center;
-    }
-    .cta-card h3 {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 800;
-      font-size: 22px;
-      color: #ffffff;
-      margin-bottom: 10px;
-      line-height: 1.3;
-    }
-    .cta-card p {
-      font-size: 15px;
-      color: #ffffff;
-      margin-bottom: 24px;
-      line-height: 1.6;
-    }
-    .cta-btn {
-      display: inline-block;
-      background: #ffffff;
-      color: #F04923;
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 800;
-      font-size: 15px;
-      padding: 16px 36px;
-      border-radius: 50px;
-      text-decoration: none;
-      letter-spacing: 0.3px;
-      transition: transform 0.15s, box-shadow 0.15s;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
-    }
-    .cta-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
-    }
-
-    .payroll-block {
-      margin-top: 12px;
-      padding: 14px 24px;
-      border-radius: 12px;
-      border: 1.5px dashed rgba(255,255,255,0.18);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .payroll-text { font-size: 13px; color: #dfe5ee; line-height: 1.5; }
-    .payroll-text strong { color: #ffffff; display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 2px; }
-    .payroll-text label { display: flex; align-items: center; gap: 8px; margin-top: 8px; cursor: pointer; color: #dfe5ee; font-size: 12px; font-weight: 400; text-transform: none; letter-spacing: 0; }
-    .payroll-amount { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 22px; color: #ffffff; white-space: nowrap; }
-
-    /* EMAIL CAPTURE */
-    .email-card {
-      background: #ffffff;
-      border-radius: 16px;
-      box-shadow: 0 4px 24px rgba(0,0,0,0.09);
-      padding: 28px;
-      margin-bottom: 24px;
-      border-top: 5px solid #B3A276;
-    }
-    .email-card h3 { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 20px; color: #1F2536; margin-bottom: 6px; }
-    .email-card p { font-size: 14px; color: #2d3748; margin-bottom: 18px; line-height: 1.6; }
-    .email-row { display: grid; grid-template-columns: 1fr 1.4fr auto; gap: 10px; }
-    .email-row input {
-      border: 1.5px solid #dde2ea; border-radius: 10px; padding: 13px 14px;
-      font-size: 15px; font-family: 'Open Sans', sans-serif; color: #1F2536;
-    }
-    .email-row input:focus { outline: none; border-color: #F04923; }
-    .email-btn {
-      background: #F04923; color: #ffffff; border: none; border-radius: 10px;
-      font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 14px;
-      padding: 13px 22px; cursor: pointer; white-space: nowrap;
-    }
-    .email-btn:hover { background: #d63d1a; }
-    .email-note { font-size: 12px; color: #2d3748; margin-top: 10px; }
-    .email-msg { margin-top: 14px; font-size: 14px; font-weight: 600; color: #1F2536; display: none; }
-    @media (max-width: 640px) { .email-row { grid-template-columns: 1fr; } }
-
-    /* NEXT STEPS */
-    .steps-card {
-      background: #ffffff;
-      border-radius: 16px;
-      box-shadow: 0 4px 24px rgba(0,0,0,0.09);
-      overflow: hidden;
-      margin-bottom: 24px;
-    }
-    .steps-card .card-header h2 { color: #ffffff; }
-    .step {
-      display: flex; gap: 16px; padding: 18px 28px;
-      border-bottom: 1px solid #eef0f4; align-items: flex-start;
-    }
-    .step:last-child { border-bottom: none; }
-    .step-num {
-      flex: 0 0 34px; height: 34px; border-radius: 50%;
-      background: #1F2536; color: #B3A276;
-      font-family: 'Montserrat', sans-serif; font-weight: 800;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .step h4 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 15px; color: #1F2536; margin-bottom: 4px; }
-    .step p { font-size: 14px; color: #2d3748; line-height: 1.55; }
-    .step a.step-link { display: inline-block; margin-top: 8px; color: #F04923; font-weight: 700; text-decoration: none; font-size: 14px; }
-    .step a.step-link:hover { text-decoration: underline; }
-    .step .soon { display: inline-block; margin-top: 8px; font-size: 13px; color: #2d3748; font-style: italic; }
-
-    /* DISCLAIMER */
-    .disclaimer {
-      text-align: center;
-      font-size: 12px;
-      color: #2d3748;
-      max-width: 640px;
-      margin: 24px auto 0;
-      line-height: 1.6;
-    }
-
-    /* FOOTER */
-    footer {
-      background: #1F2536;
-      padding: 24px 32px;
-      text-align: center;
-      font-size: 13px;
-      color: #c9d0db;
-      margin-top: 40px;
-    }
-    footer a { color: #B3A276; text-decoration: none; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Estimate the business expenses your S corporation could reimburse. Explore home office, phone, internet and mileage with MyCPAPro's free accountable plan calculator.">
+<title>Accountable Plan Calculator &amp; Kit | MyCPAPro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1f2536;--orange:#f04923;--action:#bc3213;--gold:#b3a276;--ink:#242d40;--muted:#505b6d;--paper:#fff;--bg:#f3f5f8;--line:#dce1e9;--soft:#f8f9fb;--error:#a32319;--success:#1b624b}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Lato,Arial,sans-serif}button,input,select{font:inherit}button,a,input,select,summary{-webkit-tap-highlight-color:transparent}a{color:var(--action);text-underline-offset:4px}button,a,summary{touch-action:manipulation}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.6}:focus-visible{outline:3px solid #d66b0a;outline-offset:4px}[hidden]{display:none!important}h1,h2,h3,p{margin:0}h1,h2,h3,.brand,.money,.button{font-family:Montserrat,Arial,sans-serif}h2{font-size:23px;line-height:1.3}h3{font-size:17px;line-height:1.4}p+p{margin-top:12px}.wrap{width:min(1160px,calc(100% - 48px));margin-inline:auto}.skip{position:absolute;left:16px;top:-80px;background:white;padding:12px;z-index:30}.skip:focus{top:12px}.top{background:var(--navy);color:white}.topline{display:flex;align-items:center;justify-content:space-between;padding:25px 0;border-bottom:1px solid #ffffff24;gap:20px}.brand{font-size:24px;font-weight:800;color:inherit;text-decoration:none;white-space:nowrap}.brand span{color:var(--orange)}.topline>a:last-child{font-size:14px;color:#ebe5d7}.hero{padding:48px 0 66px;max-width:850px}.byline{color:#d9caa6;font-size:14px;margin-bottom:12px}.hero h1{font-size:clamp(30px,4.4vw,47px);font-weight:800;line-height:1.17;letter-spacing:-1.3px;text-wrap:balance}.hero>p{font-size:19px;line-height:1.6;color:#e4e8f0;max-width:690px;margin-top:20px}.hero-actions{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:24px}.hero-actions small{font-size:14px;color:#d5dbe5}.button{border:0;border-radius:7px;padding:13px 19px;min-height:48px;font-size:14px;font-weight:700;display:inline-flex;gap:8px;align-items:center;justify-content:center;text-decoration:none;background:var(--action);color:#fff}.button:hover{background:#9e2b11}.button.light{background:white;color:var(--navy)}.button.light:hover{background:#f2ead9}.button.outline{background:transparent;border:1px solid #aab3c2;color:var(--navy)}.text-button{padding:4px 0;border:0;background:none;color:var(--action);font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:4px}.hero .text-button{color:#fff}.workspace{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(320px,.85fr);gap:30px;align-items:start;margin-top:-26px;padding-bottom:48px}.editor{min-width:0}.intro-card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:25px;margin-bottom:18px}.intro-card h2{margin-bottom:7px}.intro-card>p{font-size:15px;color:var(--muted)}.example-note{margin-top:16px;padding:12px 14px;border-left:3px solid var(--orange);background:#fff3ed;font-size:14px}.field{display:flex;flex-direction:column;gap:6px;min-width:0}.field label{font-size:14px;font-weight:700;line-height:1.4}.field small,.note{font-size:13px;line-height:1.5;color:var(--muted)}.field.full{grid-column:1/-1}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}.input{display:flex;border:1px solid #aeb7c6;border-radius:6px;background:white;overflow:hidden;align-items:center;min-height:46px}.input:focus-within{outline:2px solid var(--navy);outline-offset:1px}.input span{padding:0 10px;color:var(--muted);font-size:14px}.input input{border:0;min-width:0;width:100%;padding:11px 10px;background:transparent;color:var(--ink);outline:0;font-size:16px}.input input::placeholder{color:#788291}.field>select,.field>input{padding:11px 12px;border:1px solid #aeb7c6;border-radius:6px;background:white;color:var(--ink);min-height:46px;font-size:16px;min-width:0;width:100%}input[type=number]{appearance:textfield;-moz-appearance:textfield}input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none}.check{display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.5;cursor:pointer}.check input{accent-color:var(--action);flex-shrink:0;width:19px;height:19px;margin:2px 0 0}.include{padding:12px 0 18px}.section{background:white;border:1px solid var(--line);border-radius:10px;margin-bottom:14px;overflow:hidden}.section>summary{display:flex;align-items:center;gap:12px;list-style:none;cursor:pointer;padding:20px 24px;min-height:72px}.section>summary::-webkit-details-marker{display:none}.section>summary h2{font-size:18px;flex:1}.section>summary:after{content:'+';font-size:24px;font-weight:400;color:var(--muted)}.section[open]>summary:after{content:'−'}.section[open]>summary{border-bottom:1px solid var(--line)}.section .section-body{padding:0 24px 24px}.category-total{font-weight:700;font-size:15px;color:var(--muted);white-space:nowrap}.section-body>p{font-size:14px;color:var(--muted);margin-top:18px}.section-body .grid{margin-top:4px}.eligibility{padding:14px;background:var(--soft);border:1px solid var(--line);border-radius:6px;margin-top:18px}.eligibility .note{margin-top:6px;margin-left:29px}.calculated{padding:10px 12px;background:#f2f4f8;border-radius:5px;font-size:14px;grid-column:1/-1}.calculated strong{color:var(--navy)}.error{color:var(--error);font-size:14px;margin-top:12px;line-height:1.45}.field [aria-invalid=true]{outline:2px solid var(--error);outline-offset:2px}.disabled-inputs{opacity:.55}.tax-card{background:white;border:1px solid var(--line);border-radius:10px;padding:24px;margin:22px 0}.tax-card>p{font-size:14px;color:var(--muted);margin:10px 0 18px}.tax-card .note{margin-top:12px}.sidebar{position:sticky;top:24px;min-width:0}.results{background:var(--navy);color:white;border-radius:12px;overflow:hidden;border-top:5px solid var(--orange)}.result-head{padding:22px 26px 16px;border-bottom:1px solid #ffffff26;display:flex;align-items:center;justify-content:space-between;gap:12px}.result-head h2{font-size:19px}.status{font-size:12px;color:#e0d4b9;border:1px solid #b3a27677;border-radius:4px;padding:3px 7px;white-space:nowrap}.result-main{padding:24px 26px 21px}.result-caption{font-size:14px;color:#e4e8f0;margin-bottom:7px}.money{font-size:46px;line-height:1.1;font-weight:800;letter-spacing:-1.4px;font-variant-numeric:tabular-nums;color:#fff}.monthly{display:flex;align-items:baseline;gap:8px;margin-top:14px;color:#e0d4b9}.monthly strong{font-size:23px;font-family:Montserrat,Arial,sans-serif;font-weight:700}.result-context{font-size:13px;color:#d6dce7;margin-top:12px}.result-rows{padding:0 26px 17px}.result-row{display:flex;justify-content:space-between;gap:14px;border-top:1px solid #ffffff16;padding:10px 0;font-size:14px;color:#e0e5ee}.result-row strong{color:white;white-space:nowrap;font-variant-numeric:tabular-nums}.tax-result{margin:0 26px 23px;padding:16px 0 0;border-top:1px solid #ffffff40}.tax-result h3{font-family:Lato,Arial,sans-serif;font-size:14px;color:#e0d4b9}.tax-result .tax-money{font-family:Montserrat,Arial,sans-serif;font-size:30px;font-weight:700;margin-top:5px;color:#e0d4b9}.tax-result p{font-size:13px;color:#d6dce7;margin-top:8px}.result-action{padding:0 26px 25px}.result-action .button{width:100%;background:white;color:var(--navy)}.result-action .button:hover{background:#f2ead9}.result-action .text-button{color:#fff;display:block;margin:12px auto 0}.result-warning{padding:0 26px 20px;font-size:13px;color:#ffd1c3}.sidebar-note{font-size:13px;color:var(--muted);margin:16px 8px 0}.payroll{margin-top:18px;border:1px solid var(--line);background:white;border-radius:9px;padding:17px 20px}.payroll>summary{font-size:14px;font-weight:700;cursor:pointer}.payroll .field{margin:15px 0}.payroll .note{margin-top:12px}.payroll-results{font-size:14px;border-top:1px solid var(--line);padding-top:12px}.payroll-results>div{display:flex;justify-content:space-between;gap:16px;margin:7px 0}.payroll-results>div:last-child{font-weight:700;border-top:1px solid var(--line);padding-top:9px}.next-link{display:block;text-align:center;font-weight:700;margin:16px 0 0;font-size:15px}.kit-section{background:#fff;border-top:1px solid var(--line);padding:50px 0}.kit-layout{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:start}.kit-copy h2{font-size:31px;line-height:1.25;letter-spacing:-.6px}.kit-copy>p{color:var(--muted);margin-top:16px}.kit-items{margin:22px 0 0;padding:0;list-style:none}.kit-items li{display:grid;grid-template-columns:46px 1fr;gap:15px;margin:20px 0;align-items:start}.doc-icon{height:55px;border:1px solid #acb4c2;border-radius:3px;background:#f8f9fb;position:relative;box-shadow:3px 3px 0 #e7ebf1}.doc-icon:after{content:'';position:absolute;left:9px;right:9px;top:15px;height:3px;background:var(--orange);box-shadow:0 8px 0 #b6beca,0 16px 0 #b6beca}.doc-icon.grid-icon:after{height:20px;background:repeating-linear-gradient(0deg,transparent,transparent 5px,#b6beca 5px,#b6beca 6px),repeating-linear-gradient(90deg,transparent,transparent 8px,#b6beca 8px,#b6beca 9px);box-shadow:none}.kit-items strong{display:block;font-size:16px}.kit-items span{display:block;font-size:14px;color:var(--muted);margin-top:3px}.capture{border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:10px;padding:26px;background:var(--soft)}.capture h3{font-size:21px}.capture>p{font-size:15px;color:var(--muted);margin-top:12px}.capture form{margin-top:18px}.capture fieldset{margin:0;border:0;padding:0;display:grid;gap:15px;min-width:0}.capture .button{width:100%;margin-top:4px}.capture .check{font-size:13px}.availability{font-size:14px;padding:13px 14px;border:1px solid #d5c8ab;background:#f5f0e5;color:#5e4b28;border-radius:5px;margin-top:18px}.form-message{font-size:14px;margin-top:16px;overflow-wrap:anywhere}.form-message.success{color:var(--success)}.download-links{margin-top:18px;display:grid;gap:10px}.download-links a{display:block;padding:11px;border:1px solid var(--line);background:white;font-weight:700;font-size:14px}.laura-note{margin-top:22px;font-size:14px;color:var(--muted);padding-left:16px;border-left:3px solid var(--gold)}.steps{padding:48px 0}.steps h2{margin-bottom:24px}.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;counter-reset:steps}.steps-grid article{padding-top:15px;border-top:2px solid var(--gold);counter-increment:steps}.steps-grid h3:before{content:counter(steps) '. ';color:var(--action)}.steps-grid p{margin-top:9px;font-size:15px;color:var(--muted)}.yearend{padding:18px 20px;background:#fff;border:1px solid var(--line);border-radius:8px;margin-top:26px;font-size:14px}.yearend strong{display:block;margin-bottom:4px}.cta{display:flex;align-items:center;justify-content:space-between;gap:30px;background:var(--navy);color:white;padding:28px 30px;border-radius:10px;margin-top:30px}.cta h3{font-size:21px}.cta p{font-size:15px;color:#d8deea;margin-top:6px}.cta .button{flex-shrink:0;background:#fff;color:var(--navy)}.sources{margin-top:28px;font-size:13px;color:var(--muted)}.sources summary{cursor:pointer;font-weight:700}.sources ul{padding-left:20px}.sources li{margin:7px 0}.footer{background:white;border-top:1px solid var(--line);padding:26px 0;font-size:13px;color:var(--muted)}.footer .wrap{display:flex;justify-content:space-between;gap:25px}.footer p{max-width:760px}.mobile-bar{display:none}.print-only{display:none}
+@media(min-width:1000px){.hero h1{max-width:780px}}
+@media(max-width:900px){.workspace{grid-template-columns:minmax(0,1fr) minmax(290px,.8fr);gap:20px}.wrap{width:calc(100% - 36px)}.grid{gap:16px}.section>summary{padding:18px}.section .section-body{padding:0 18px 20px}.intro-card,.tax-card{padding:21px}.result-main,.result-head{padding-inline:20px}.result-rows{padding-inline:20px}.tax-result{margin-inline:20px}.result-action{padding-inline:20px}.money{font-size:39px}.kit-layout{gap:28px}}
+@media(max-width:720px){html{scroll-padding-top:14px}.wrap{width:calc(100% - 32px)}.topline{padding:19px 0}.brand{font-size:22px}.topline>a:last-child{font-size:13px}.hero{padding:30px 0 54px}.hero h1{font-size:34px;letter-spacing:-.8px}.hero>p{font-size:17px}.hero-actions{gap:13px}.workspace{grid-template-columns:1fr;margin-top:-24px;gap:22px}.sidebar{position:static}.result-main{display:grid;grid-template-columns:1fr;gap:0}.money{font-size:45px}.kit-layout{grid-template-columns:1fr;gap:27px}.kit-copy h2{font-size:27px}.kit-section{padding:34px 0}.steps-grid{grid-template-columns:1fr;gap:20px}.steps{padding:32px 0}.cta{align-items:stretch;flex-direction:column;gap:18px;padding:24px}.footer .wrap{flex-direction:column;gap:12px}.footer{padding-bottom:100px}.mobile-bar{display:flex;position:fixed;z-index:20;bottom:0;left:0;right:0;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:white;border-top:1px solid #c6ceda;box-shadow:0 -3px 14px #1f253611}.mobile-bar span{font-size:12px;display:block;color:var(--muted)}.mobile-bar strong{font-size:20px;font-family:Montserrat,Arial,sans-serif;line-height:1.2}.mobile-bar .button{min-height:42px;font-size:13px;padding:10px 15px}.sidebar-note{margin-inline:0}.yearend{padding:16px}.section>summary h2{font-size:17px}.category-total{font-size:14px}}
+@media(max-width:390px){.grid{grid-template-columns:1fr}.hero h1{font-size:30px}.topline>a:last-child{max-width:105px;text-align:right}.section>summary{gap:8px}.category-total{font-size:13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+@media print{html{scroll-behavior:auto}body{background:white;font-size:11pt}.wrap{width:100%;max-width:none}.top{background:white;color:var(--navy)}.topline{border:0;padding:0}.brand span{color:var(--navy)}.topline>a:last-child,.hero-actions,.editor,.mobile-bar,.kit-section,.steps,.footer,.payroll,.result-action,.sidebar-note,.status,.result-warning{display:none!important}.hero{padding:15px 0}.hero .byline,.hero>p{color:var(--ink);font-size:11pt}.hero h1{font-size:24pt;letter-spacing:-.5px}.workspace{display:block;margin:0;padding:0}.sidebar{position:static}.results{border:1px solid #888;background:white;color:var(--ink);break-inside:avoid}.results *{color:var(--ink)!important}.result-head,.result-row,.tax-result{border-color:#bbb}.money{font-size:32pt}.print-only{display:block;padding:20px 0;font-size:10pt}.print-only ul{padding-left:20px}.print-only p{margin:10px 0}.print-only h2{font-size:15pt}}
+.input span{white-space:nowrap;flex-shrink:0}
+</style>
 </head>
 <body>
-
-<header>
-  <div class="logo-text">My<span>CPA</span>Pro</div>
+<a class="skip" href="#calculator">Skip to calculator</a>
+<header class="top">
+  <div class="wrap topline"><a class="brand" href="https://mycpapro.com/" aria-label="MyCPAPro home">My<span>CPA</span>Pro</a><a href="#kit">Free Accountable Plan Kit</a></div>
+  <div class="wrap"><div class="hero">
+    <p class="byline">A business owner tool from Laura Dohanes, CPA</p>
+    <h1>How much should your S&nbsp;corp be paying you back?</h1>
+    <p>Home office. Phone. Internet. Business miles. Estimate the expenses your company could reimburse, then get the paperwork to document them.</p>
+    <div class="hero-actions"><a href="#calculator" class="button light">Calculate my reimbursement</a><button type="button" class="text-button" id="load-example">See an example</button><small>No email needed to calculate.</small></div>
+  </div></div>
 </header>
-
-<div class="hero">
-  <h1>How much should your S&nbsp;corp be <span>paying you back?</span></h1>
-  <p>S corp and C corp owners who don't have an accountable plan pay for home office, mileage, and phone out of pocket, with after-tax dollars. See exactly how much yours is costing you.</p>
+<main>
+<div class="wrap workspace" id="calculator">
+<div class="editor">
+  <section class="intro-card" aria-labelledby="start-title">
+    <h2 id="start-title">Start with what you pay personally.</h2>
+    <p>Use your own numbers or load the example. Skip any category that doesn't apply. Include only business costs your company has not already paid or reimbursed.</p>
+    <div class="field" style="margin-top:18px"><label for="entity">How is your business taxed?</label><select id="entity"><option value="s">S corporation (including an LLC taxed as an S corp)</option><option value="c">C corporation</option><option value="other">Sole proprietor, partnership or another tax structure</option></select><small>For owners who work as W-2 employees of their corporation.</small></div>
+    <p id="entity-note" class="note" style="margin-top:12px" hidden></p>
+    <div id="example-note" class="example-note" hidden><strong>Example numbers are loaded.</strong> Choose Start fresh before entering your own costs. <button class="text-button" id="clear-example" type="button">Start fresh</button></div>
+  </section>
+  <details class="section" open>
+    <summary><h2>Home office</h2><span class="category-total" id="home-preview">Optional</span></summary>
+    <div class="section-body">
+      <label class="check include"><input type="checkbox" id="include-home" checked>Include home office costs</label>
+      <div id="home-fields">
+        <div class="grid">
+          <div class="field"><label for="sqft-total">Total home square footage</label><div class="input"><input type="number" id="sqft-total" min="0" max="1000000" step="any" inputmode="decimal" placeholder="e.g. 2,400"><span>sq ft</span></div></div>
+          <div class="field"><label for="sqft-office">Dedicated office square footage</label><div class="input"><input type="number" id="sqft-office" min="0" max="1000000" step="any" inputmode="decimal" placeholder="e.g. 200"><span>sq ft</span></div></div>
+          <div class="calculated" id="biz-pct-display">Your business-use percentage appears here.</div>
+          <div class="field full"><label for="housing">Do you rent or own your home?</label><select id="housing"><option value="own">I own my home</option><option value="rent">I rent my home</option></select></div>
+          <div class="field"><label for="housing-cost" id="housing-label">Monthly mortgage interest</label><div class="input"><span>$</span><input type="number" id="housing-cost" min="0" max="100000000" step="any" inputmode="decimal" placeholder="0"><span>/mo</span></div><small id="housing-hint">Interest only. Leave out mortgage principal and escrow deposits.</small></div>
+          <div class="field" id="property-tax-field"><label for="property-tax">Annual property tax paid</label><div class="input"><span>$</span><input type="number" id="property-tax" min="0" max="100000000" step="any" inputmode="decimal" placeholder="0"><span>/yr</span></div></div>
+          <div class="field"><label for="utilities">Monthly utilities</label><div class="input"><span>$</span><input type="number" id="utilities" min="0" max="100000000" step="any" inputmode="decimal" placeholder="0"><span>/mo</span></div><small>Electricity, gas and water. Internet goes below.</small></div>
+          <div class="field"><label for="insurance">Annual home or renter's insurance</label><div class="input"><span>$</span><input type="number" id="insurance" min="0" max="100000000" step="any" inputmode="decimal" placeholder="0"><span>/yr</span></div></div>
+          <div class="field"><label for="hoa">Annual HOA fees</label><div class="input"><span>$</span><input type="number" id="hoa" min="0" max="100000000" step="any" inputmode="decimal" placeholder="0"><span>/yr</span></div></div>
+          <div class="field"><label for="repairs">Annual whole-home repairs</label><div class="input"><span>$</span><input type="number" id="repairs" min="0" max="100000000" step="any" inputmode="decimal" placeholder="0"><span>/yr</span></div><small>Routine repairs and maintenance. Leave out improvements and repairs to personal areas only.</small></div>
+        </div>
+        <div class="eligibility"><label class="check"><input type="checkbox" id="office-qualified">My company needs this office for its work, and I use this space regularly and exclusively for that work.</label><p class="note">Your tax advisor should confirm eligibility. Home office costs enter your estimate after you check this box.</p></div>
+        <p class="error" id="home-error" role="status" hidden></p>
+        <p class="note" style="margin-top:14px">Monthly costs are multiplied by 12. If your office qualified for only part of 2026, have your CPA adjust the annual estimate. Office-only repairs and depreciation are outside this calculator.</p>
+      </div>
+    </div>
+  </details>
+  <details class="section">
+    <summary><h2>Phone &amp; internet</h2><span class="category-total" id="phone-preview">Optional</span></summary>
+    <div class="section-body">
+      <label class="check include"><input type="checkbox" id="include-phone" checked>Include phone and internet costs</label>
+      <div id="phone-fields"><div class="grid">
+        <div class="field"><label for="phone">Monthly cell phone bill</label><div class="input"><span>$</span><input type="number" id="phone" min="0" max="100000000" step="any" inputmode="decimal" placeholder="0"><span>/mo</span></div></div>
+        <div class="field"><label for="phone-pct">Cell phone business use</label><div class="input"><input type="number" id="phone-pct" min="0" max="100" step="any" inputmode="decimal" placeholder="0"><span>%</span></div></div>
+        <div class="field"><label for="internet">Monthly internet bill</label><div class="input"><span>$</span><input type="number" id="internet" min="0" max="100000000" step="any" inputmode="decimal" placeholder="0"><span>/mo</span></div></div>
+        <div class="field"><label for="internet-pct">Internet business use</label><div class="input"><input type="number" id="internet-pct" min="0" max="100" step="any" inputmode="decimal" placeholder="0"><span>%</span></div></div>
+      </div><p class="note" style="margin-top:14px">Use a reasonable, documented business-use percentage. Exclude personal use and amounts your company already pays.</p></div>
+      <p class="error" id="phone-error" role="status" hidden></p>
+    </div>
+  </details>
+  <details class="section">
+    <summary><h2>Business mileage</h2><span class="category-total" id="mileage-preview">Optional</span></summary>
+    <div class="section-body">
+      <label class="check include"><input type="checkbox" id="include-mileage" checked>Include business miles in a personal vehicle</label>
+      <div id="mileage-fields"><div class="grid">
+        <div class="field"><label for="miles-first">Miles: January 1 to June 30, 2026</label><div class="input"><input type="number" id="miles-first" min="0" max="10000000" step="any" inputmode="decimal" placeholder="0"><span>miles</span></div><small>72.5 cents per business mile.</small></div>
+        <div class="field"><label for="miles-second">Miles: July 1 to December 31, 2026</label><div class="input"><input type="number" id="miles-second" min="0" max="10000000" step="any" inputmode="decimal" placeholder="0"><span>miles</span></div><small>76 cents per business mile.</small></div>
+      </div><p class="note" style="margin-top:14px">Use a mileage log. Leave out commuting, personal trips and miles already reimbursed. This assumes your vehicle is eligible for the standard mileage method. Don't add gas, insurance or other vehicle costs already covered by that rate.</p></div>
+      <p class="error" id="mileage-error" role="status" hidden></p>
+    </div>
+  </details>
+  <section class="tax-card" aria-labelledby="tax-title">
+    <h2 id="tax-title">What could that mean for your taxes?</h2>
+    <p id="tax-intro">For an S corp owner, your federal marginal rate gives a rough starting point. You can leave this blank and still see your reimbursement estimate.</p>
+    <div class="field" id="bracket-field"><label for="bracket">Your federal marginal income tax rate</label><select id="bracket"><option value="">I'm not sure</option><option value="0.10">10%</option><option value="0.12">12%</option><option value="0.22">22%</option><option value="0.24">24%</option><option value="0.32">32%</option><option value="0.35">35%</option><option value="0.37">37%</option></select></div>
+    <p class="note" id="tax-assumption">The illustration assumes these costs would otherwise go undeducted and your tax rate stays the same. It does not adjust for QBI, itemized deductions, state taxes or other effects. Your actual savings may be lower.</p>
+  </section>
+  <a class="next-link" href="#results">Review my estimate</a>
 </div>
-
-<div class="main">
-
-  <!-- HOME OFFICE -->
-  <div class="card">
-    <div class="card-header"><h2>Home Office</h2></div>
-    <div class="card-body">
-      <div class="form-grid">
-        <div class="field">
-          <label for="sqft-total">Total home square footage</label>
-          <div class="input-wrap">
-            <input type="number" id="sqft-total" placeholder="2,400" min="0">
-            <div class="input-suffix">sq ft</div>
-          </div>
-        </div>
-        <div class="field">
-          <label for="sqft-office">Dedicated office square footage</label>
-          <div class="input-wrap">
-            <input type="number" id="sqft-office" placeholder="200" min="0">
-            <div class="input-suffix">sq ft</div>
-          </div>
-        </div>
-        <div class="field full">
-          <div id="biz-pct-display" class="computed-pct" style="display:none">
-            Business use percentage: <strong id="biz-pct-val">0%</strong>. This applies to all home expenses below.
-          </div>
-        </div>
-
-        <hr class="divider full" style="margin-top:4px">
-
-        <div class="field">
-          <label for="mortgage">Monthly rent, or mortgage interest + property tax</label>
-          <div class="input-wrap">
-            <div class="input-prefix">$</div>
-            <input type="number" id="mortgage" placeholder="3,200" min="0">
-            <div class="input-suffix">/mo</div>
-          </div>
-          <div class="field-note">Rent, or mortgage interest and property tax. Not principal.</div>
-        </div>
-        <div class="field">
-          <label for="utilities">Monthly utilities</label>
-          <div class="input-wrap">
-            <div class="input-prefix">$</div>
-            <input type="number" id="utilities" placeholder="350" min="0">
-            <div class="input-suffix">/mo</div>
-          </div>
-          <div class="field-note">Electric, gas, water combined</div>
-        </div>
-        <div class="field">
-          <label for="insurance">Annual homeowner's insurance</label>
-          <div class="input-wrap">
-            <div class="input-prefix">$</div>
-            <input type="number" id="insurance" placeholder="1,800" min="0">
-            <div class="input-suffix">/yr</div>
-          </div>
-        </div>
-        <div class="field">
-          <label for="repairs">Annual repairs &amp; maintenance</label>
-          <div class="input-wrap">
-            <div class="input-prefix">$</div>
-            <input type="number" id="repairs" placeholder="2,000" min="0">
-            <div class="input-suffix">/yr</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- PHONE & INTERNET -->
-  <div class="card">
-    <div class="card-header"><h2>Phone &amp; Internet</h2></div>
-    <div class="card-body">
-      <div class="form-grid">
-        <div class="field">
-          <label for="phone">Monthly cell phone bill</label>
-          <div class="input-wrap">
-            <div class="input-prefix">$</div>
-            <input type="number" id="phone" placeholder="120" min="0">
-            <div class="input-suffix">/mo</div>
-          </div>
-        </div>
-        <div class="field">
-          <div class="biz-use-label">
-            <label>Business use</label>
-            <span class="slider-val" id="phone-pct-val">75%</span>
-          </div>
-          <div class="slider-row">
-            <input type="range" id="phone-pct" min="10" max="100" value="75" step="5">
-          </div>
-        </div>
-        <div class="field">
-          <label for="internet">Monthly internet bill</label>
-          <div class="input-wrap">
-            <div class="input-prefix">$</div>
-            <input type="number" id="internet" placeholder="90" min="0">
-            <div class="input-suffix">/mo</div>
-          </div>
-        </div>
-        <div class="field">
-          <div class="biz-use-label">
-            <label>Business use</label>
-            <span class="slider-val" id="internet-pct-val">80%</span>
-          </div>
-          <div class="slider-row">
-            <input type="range" id="internet-pct" min="10" max="100" value="80" step="5">
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- MILEAGE -->
-  <div class="card">
-    <div class="card-header"><h2>Business Mileage</h2></div>
-    <div class="card-body">
-      <div class="form-grid">
-        <div class="field">
-          <label for="miles">Business miles per year</label>
-          <div class="input-wrap">
-            <input type="number" id="miles" placeholder="8,000" min="0">
-            <div class="input-suffix">miles</div>
-          </div>
-          <div class="field-note">Current IRS rate: 76 cents/mile (effective July 1, 2026)</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- TAX BRACKET -->
-  <div class="card">
-    <div class="card-header"><h2>Your Federal Tax Bracket</h2></div>
-    <div class="card-body">
-      <p style="font-size:13px;color: #2d3748;margin-bottom:16px">Used to estimate your annual tax savings. Select your approximate federal marginal rate.</p>
-      <div class="bracket-grid">
-        <button class="bracket-btn" data-rate="0.22">22%</button>
-        <button class="bracket-btn" data-rate="0.24">24%</button>
-        <button class="bracket-btn active" data-rate="0.32">32%</button>
-        <button class="bracket-btn" data-rate="0.35">35%</button>
-        <button class="bracket-btn" data-rate="0.37">37%</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- RESULTS -->
-  <div class="results-card">
-    <div class="results-header">
-      <h2>Your Results</h2>
-    </div>
-    <div class="results-body">
-      <div class="result-rows">
-        <div class="result-row">
-          <span class="result-label">Home office reimbursement</span>
-          <span class="result-value" id="r-home">$0</span>
-        </div>
-        <div class="result-row">
-          <span class="result-label">Cell phone reimbursement</span>
-          <span class="result-value" id="r-phone">$0</span>
-        </div>
-        <div class="result-row">
-          <span class="result-label">Internet reimbursement</span>
-          <span class="result-value" id="r-internet">$0</span>
-        </div>
-        <div class="result-row">
-          <span class="result-label">Mileage reimbursement</span>
-          <span class="result-value" id="r-mileage">$0</span>
-        </div>
-      </div>
-
-      <div class="total-block">
-        <div class="total-label">Annual reimbursable amount</div>
-        <div class="total-amount" id="r-total">$0</div>
-        <div class="total-sublabel">This is what your S corp could pay you, tax-free, each year.</div>
-      </div>
-
-      <div class="savings-block">
-        <div class="savings-text">
-          <strong>Estimated annual tax savings</strong>
-          These reimbursements are tax-free to you and deductible to your business. Based on your selected bracket.
-        </div>
-        <div class="savings-amount" id="r-savings">$0</div>
-      </div>
-
-      <div class="payroll-block">
-        <div class="payroll-text">
-          <strong>Plus, compared with paying it as salary</strong>
-          If you'd otherwise pay yourself this money as extra salary, a reimbursement also avoids payroll tax (Social Security and Medicare).
-          <label><input type="checkbox" id="over-wage-base"> My salary is already above the Social Security wage base</label>
-        </div>
-        <div class="payroll-amount" id="r-payroll">$0</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- EMAIL CAPTURE -->
-  <div class="email-card" id="email-card">
-    <h3>Get the free expense report</h3>
-    <p>Enter your email to download the monthly expense report (Excel) and get your results emailed to you. Start using it this month.</p>
-    <form id="email-form" novalidate>
-      <div class="email-row">
-        <input type="text" id="first-name" placeholder="First name" autocomplete="given-name" required>
-        <input type="email" id="email" placeholder="Email address" autocomplete="email" required>
-        <button type="submit" class="email-btn">Send it to me</button>
-      </div>
-      <div class="email-note">You'll also get Laura's tax tips for business owners. Unsubscribe anytime.</div>
-      <div class="email-msg" id="email-msg"></div>
-    </form>
-  </div>
-
-  <!-- NEXT STEPS -->
-  <div class="steps-card">
-    <div class="card-header"><h2>Your Next Steps</h2></div>
-    <div class="step">
-      <div class="step-num">1</div>
-      <div>
-        <h4>Adopt a written accountable plan</h4>
-        <p>Your company signs it once. It sets the rules for what gets reimbursed and how.</p>
-        <span class="kit-link" data-kit="template">Download the plan template</span>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-num">2</div>
-      <div>
-        <h4>Turn in an expense report each month</h4>
-        <p>List your costs, attach receipts, and log your miles. The company pays you back, separate from payroll. <span id="r-monthly-line"></span></p>
-        <span class="locked" id="report-locked">&#128274; <a href="#email-card">Enter your email</a> to download the expense report (Excel).</span>
-        <span class="kit-link" data-kit="report" id="report-link" hidden>Download the expense report (Excel)</span>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-num">3</div>
-      <div>
-        <h4>Have it set up right</h4>
-        <p>Laura's team helps S corp owners set up accountable plans, reasonable salary, and the rest of their tax plan.</p>
-        <a class="step-link" href="https://mycpapro.com/services/s-corp-tax-planning">See how Laura works with S corp owners &rarr;</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- CTA -->
-  <div class="cta-card">
-    <h3>Ready to stop leaving this money behind?</h3>
-    <p>Setting up an Accountable Plan is a one-afternoon project. Let's make sure yours is done correctly, and that you're capturing every dollar you're entitled to.</p>
-    <a href="https://mycpapro.com/services/s-corp-tax-planning" class="cta-btn">Work with Laura</a>
-  </div>
-
-  <p class="disclaimer">This calculator provides estimates for educational purposes only and does not constitute tax or accounting advice. Actual reimbursable amounts depend on your specific situation. Consult a qualified CPA before implementing an Accountable Plan. &copy; 2026 MyCPAPro.</p>
-
+<aside class="sidebar" aria-label="Your reimbursement estimate">
+  <section class="results" id="results" aria-labelledby="results-title" tabindex="-1">
+    <div class="result-head"><h2 id="results-title">Your 2026 estimate</h2><span class="status" id="result-status">Your numbers</span></div>
+    <div class="result-main"><p class="result-caption">Potential annual reimbursement</p><div class="money" id="r-total">$0</div><div class="monthly"><strong id="r-monthly">$0</strong><span>monthly average</span></div><p class="result-context" id="result-context">Enter your expenses to see what your company could pay you back.</p></div>
+    <div class="result-rows"><div class="result-row"><span>Home office</span><strong id="r-home">$0</strong></div><div class="result-row"><span>Cell phone</span><strong id="r-phone">$0</strong></div><div class="result-row"><span>Internet</span><strong id="r-internet">$0</strong></div><div class="result-row"><span>Business mileage</span><strong id="r-mileage">$0</strong></div></div>
+    <div class="tax-result"><h3>Illustrative federal income tax reduction</h3><div class="tax-money" id="r-savings">Choose a tax rate</div><p id="r-tax-note">A reimbursement repays an expense. The tax reduction is a separate estimate, not extra reimbursement.</p></div>
+    <p id="result-warning" class="result-warning" role="status" hidden></p>
+    <div class="result-action"><a class="button" href="#kit">Get my results + free kit</a><button class="text-button" type="button" id="print-results">Print or save my estimate</button><button class="text-button" type="button" id="use-own-numbers" hidden>Use my own numbers</button></div>
+  </section>
+  <p class="sidebar-note">An annual planning estimate, not a reimbursement request. Eligibility, records and your company's plan determine what can actually be paid tax-free.</p>
+  <details class="payroll"><summary>Compare with additional wages</summary>
+    <p class="note">Optional illustration of payroll taxes on the same gross amount of additional wages. A reimbursement must cover real business expenses and cannot replace required reasonable compensation.</p>
+    <div class="field"><label for="salary">2026 wages from this corporation, before the additional amount</label><div class="input"><span>$</span><input type="number" id="salary" min="0" max="100000000" step="any" inputmode="decimal" placeholder="Enter annual wages"></div></div>
+    <div class="payroll-results" id="payroll-results" hidden><div><span>Employee Social Security + Medicare</span><span id="r-payroll-employee">$0</span></div><div><span>Employer Social Security + Medicare</span><span id="r-payroll-employer">$0</span></div><div><span>Combined payroll taxes</span><span id="r-payroll">$0</span></div></div>
+    <p class="note" id="payroll-note">Enter wages to see the comparison. Uses the $184,500 Social Security wage base for 2026. Excludes Additional Medicare Tax, unemployment taxes and income-tax effects. This is not added to the income tax estimate.</p>
+    <p class="error" id="salary-error" role="status" hidden></p>
+  </details>
+</aside>
 </div>
-
-<footer>
-  <a href="https://mycpapro.com">mycpapro.com</a> &nbsp;&middot;&nbsp; Laura Dohanes, CPA
-</footer>
-
+<section class="kit-section" id="kit" aria-labelledby="kit-title">
+<div class="wrap kit-layout">
+  <div class="kit-copy"><h2 id="kit-title">You have the estimate.<br>Here's the paperwork.</h2><p>A calculator shows the opportunity. The records are what make a reimbursement hold up. The free MyCPAPro Accountable Plan Kit brings the pieces together.</p>
+    <ul class="kit-items"><li><div class="doc-icon" aria-hidden="true"></div><div><strong>Your personalized results</strong><span>Your category breakdown, monthly average and the assumptions behind your estimate.</span></div></li><li><div class="doc-icon" aria-hidden="true"></div><div><strong>Accountable plan template</strong><span>A starting policy for your tax advisor to review before your company adopts it.</span></div></li><li><div class="doc-icon grid-icon" aria-hidden="true"></div><div><strong>Monthly expense report + mileage log</strong><span>A reusable Excel workbook for expenses, receipts, approvals and business trips.</span></div></li></ul>
+    <div class="laura-note"><strong>Laura Dohanes, CPA | MyCPAPro</strong><p>The goal is to build a repeatable monthly habit: document the expense, submit the report and keep the reimbursement in your company's records.</p></div>
+  </div>
+  <div class="capture"><h3>Get my results and free kit</h3><p id="kit-personalized">Keep your estimate and get the tools to take the next step.</p><div class="availability" id="availability" role="status">Email delivery and kit downloads are being prepared. You can print or save your estimate now.</div>
+    <form id="email-form"><fieldset id="lead-fields" disabled><div class="field"><label for="first-name">First name</label><input id="first-name" name="first_name" autocomplete="given-name" maxlength="100" required></div><div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required></div><label class="check"><input type="checkbox" id="consent" required>I agree to receive my results, the kit and Laura's business-owner tax emails. I can unsubscribe anytime.</label><button class="button" id="send-kit" type="submit">Send my results + free kit</button></fieldset></form>
+    <p class="note" style="margin-top:12px">No Social Security number, tax return or bank details needed. <a href="https://mycpapro.com/privacy-policy" target="_blank" rel="noopener">Privacy policy</a></p><p class="form-message" id="email-msg" role="status" aria-live="polite"></p><div class="download-links" id="download-links" hidden></div>
+    <button class="text-button" id="print-kit" type="button" style="margin-top:14px">Print or save my estimate now</button>
+  </div>
+</div>
+</section>
+<section class="wrap steps" aria-labelledby="steps-title"><h2 id="steps-title">Make it a monthly habit.</h2><div class="steps-grid"><article><h3>Confirm your plan</h3><p>Have your tax advisor review your policy, eligible expenses and home office before your company adopts the plan.</p></article><article><h3>Document what you paid</h3><p>Keep receipts, record the business purpose and log trips as they happen. Submit expenses within your plan's deadlines.</p></article><article><h3>Pay and keep the records</h3><p>Approve the report, reimburse the documented amount and record it separately from wages in your company's books.</p></article></div>
+  <div class="yearend"><strong>Planning a year-end reimbursement?</strong>Your annual estimate is not an amount you can automatically claim in December. The kit template requires reports within 60 days of each expense and return of excess amounts within 120 days. Ask your tax advisor which costs qualify now and when your company should pay them.</div>
+  <div class="cta"><div><h3>Want help getting this right?</h3><p>See how Laura's team handles S corp tax planning, reasonable salary and accountable plans.</p></div><a class="button" href="https://mycpapro.com/services/s-corp-tax-planning" id="work-with-laura">Explore tax planning with Laura</a></div>
+  <details class="sources"><summary>Calculation notes &amp; IRS sources</summary><ul><li>Home office: eligible whole-home costs × office square feet ÷ total home square feet. Monthly bills are annualized. Your CPA must confirm eligibility, allocation and any adjustments to deductions elsewhere.</li><li>Phone and internet: monthly bill × 12 × documented business-use percentage.</li><li>Mileage: January–June miles × $0.725 + July–December miles × $0.76. <a href="https://www.irs.gov/tax-professionals/standard-mileage-rates" target="_blank" rel="noopener">IRS standard mileage rates</a>.</li><li>S corp income tax illustration: reimbursement × selected federal marginal rate, before QBI, itemized deduction and other adjustments. C corp owners receive the expense estimate only; their corporate and personal tax effects require separate review.</li><li>Wage comparison: each side pays 6.2% Social Security on the additional wages up to the $184,500 wage base, plus 1.45% Medicare on the full additional wages. Assumes wages from this employer only. <a href="https://www.irs.gov/publications/p15" target="_blank" rel="noopener">IRS Publication 15</a>.</li><li>Accountable plans require a business connection, timely substantiation and return of excess reimbursements. <a href="https://www.irs.gov/publications/p463#en_US_2025_publink100034066" target="_blank" rel="noopener">IRS Publication 463</a>. A written template alone does not establish compliance.</li></ul><p>Calculator version: December 14, 2026. Rates shown apply to 2026 only.</p></details>
+</section>
+<section class="wrap print-only"><h2>Your next steps</h2><ul><li>Have your tax advisor confirm your accountable plan and eligible expenses.</li><li>Document each expense, its business purpose and any business-use allocation.</li><li>Submit reports within your plan's deadlines and retain receipts and mileage logs.</li><li>Have the company approve, pay and record the reimbursement.</li></ul><p id="print-assumptions"></p><p>This is an annual planning estimate, not a reimbursement request or individual tax advice. Monthly bills are annualized. Income tax figures exclude QBI, itemized deduction adjustments, state taxes and other effects. No amount is guaranteed deductible or reimbursable.</p><p>Laura Dohanes, CPA | MyCPAPro | mycpapro.com</p></section>
+</main>
+<footer class="footer"><div class="wrap"><p>Educational estimates only, not individual tax, accounting or legal advice. Actual reimbursements and tax effects depend on your facts, documentation and plan. Have a qualified tax advisor review your situation.</p><a href="https://mycpapro.com/">© 2026 MyCPAPro</a></div></footer>
+<div class="mobile-bar" aria-label="Estimate shortcut"><div><span>Potential annual reimbursement</span><strong id="mobile-total">$0</strong></div><a class="button" href="#results">View results</a></div>
+<noscript><p class="wrap error">Please enable JavaScript to use this calculator. You can also visit mycpapro.com for help with tax planning.</p></noscript>
 <script>
-  // ===== Settings for Daniel =====
-  // FORM_ENDPOINT: the GoHighLevel (or other) webhook that receives the email form.
-  //   Leave blank and the form shows a "not connected yet" message instead of sending.
-  // KIT_LINKS: download links for the plan template and the Excel expense report.
-  const FORM_ENDPOINT = '';
-  const KIT_LINKS = { template: '', report: '' };
-  // =================================
+'use strict';
+/* Settings for Daniel. Keep kitApproved false until Laura has approved both assets.
+   Host this file as index.html on GitHub Pages, or embed/host on mycpapro.com.
+   FORM_ENDPOINT must accept JSON via HTTPS and return a non-error HTTP status.
+   Configure the receiving automation to email result_summary and the approved links.
+   Do not put API secrets in this public file. */
+const SETTINGS = Object.freeze({
+  formEndpoint: '',
+  kitApproved: false,
+  templateUrl: '',
+  reportUrl: '',
+  version: '2026-12-14-v2'
+});
 
-  const MILEAGE_RATE = 0.76;
-  const FICA_FULL = 0.153;   // employer + employee Social Security and Medicare
-  const FICA_MEDICARE = 0.029; // Medicare only, above the Social Security wage base
-  let lastResults = {};
-  let taxRate = 0.32;
-
-  function val(id) {
-    return parseFloat(document.getElementById(id).value) || 0;
+// BEGIN CALCULATION ENGINE: pure functions, independently testable.
+const Engine = Object.freeze({
+  money(n) { return '$' + Math.round(n).toLocaleString('en-US'); },
+  calculate(v) {
+    const allowedEntities = ['s','c'];
+    const errors = {};
+    const invalid = id => !Number.isFinite(v[id]) || v[id] < 0 || v[id] > (id.startsWith('sqft') ? 1000000 : id.startsWith('miles') ? 10000000 : 100000000);
+    const homeIds = ['sqft-total','sqft-office','housing-cost','utilities','insurance','hoa','repairs'].concat(v.housing === 'own' ? ['property-tax'] : []);
+    if (v['include-home'] && homeIds.some(invalid)) errors.home = 'Use a valid, non-negative number in each home office field.';
+    if (v['include-home'] && v['sqft-office'] > v['sqft-total']) errors.home = 'Your office cannot be larger than your home. Check both square footage fields.';
+    if (v['include-home'] && v['sqft-office'] > 0 && v['sqft-total'] === 0) errors.home = 'Enter your total home square footage to calculate the office share.';
+    const homeCosts = v['housing-cost'] * 12 + (v.housing === 'own' ? v['property-tax'] : 0) + v.utilities * 12 + v.insurance + v.hoa + v.repairs;
+    if (v['include-home'] && homeCosts > 0 && (v['sqft-total'] === 0 || v['sqft-office'] === 0)) errors.home = 'Enter both your home and office square footage to include these costs.';
+    const pct = v['sqft-total'] > 0 && v['sqft-office'] <= v['sqft-total'] ? v['sqft-office'] / v['sqft-total'] : 0;
+    if (v['include-phone'] && ['phone','internet','phone-pct','internet-pct'].some(invalid)) errors.phone = 'Use valid, non-negative amounts for phone and internet.';
+    if (v['include-phone'] && (v['phone-pct'] > 100 || v['internet-pct'] > 100)) errors.phone = 'Business use must be between 0% and 100%.';
+    if (v['include-phone'] && ((v.phone > 0 && !v.phonePctProvided) || (v.internet > 0 && !v.internetPctProvided))) errors.phone = 'Enter a business-use percentage for each bill you included. Use 0% for personal use only.';
+    if (v['include-mileage'] && ['miles-first','miles-second'].some(invalid)) errors.mileage = 'Use valid, non-negative business miles for each date range.';
+    const eligible = allowedEntities.includes(v.entity);
+    const homePending = eligible && v['include-home'] && !errors.home && homeCosts > 0 && !v['office-qualified'];
+    const home = eligible && v['include-home'] && v['office-qualified'] && !errors.home ? homeCosts * pct : 0;
+    const phone = eligible && v['include-phone'] && !errors.phone ? v.phone * 12 * v['phone-pct'] / 100 : 0;
+    const internet = eligible && v['include-phone'] && !errors.phone ? v.internet * 12 * v['internet-pct'] / 100 : 0;
+    const mileage = eligible && v['include-mileage'] && !errors.mileage ? v['miles-first'] * 0.725 + v['miles-second'] * 0.76 : 0;
+    const total = home + phone + internet + mileage;
+    const bracketValid = [0.10,0.12,0.22,0.24,0.32,0.35,0.37].includes(v.bracket);
+    const savings = eligible && v.entity === 's' && bracketValid ? total * v.bracket : null;
+    const salaryValid = v.salaryProvided && !invalid('salary');
+    const payrollEach = eligible && salaryValid ? Math.min(total, Math.max(0,184500-v.salary)) * 0.062 + total * 0.0145 : null;
+    if (v.salaryProvided && !salaryValid) errors.salary = 'Enter valid, non-negative annual wages.';
+    return {eligible,errors,pct,homePending,home,phone,internet,mileage,total,monthly:total/12,savings,payrollEach,payroll:payrollEach === null ? null : payrollEach*2,bracket:bracketValid?v.bracket:null,entity:v.entity};
   }
+});
+// END CALCULATION ENGINE
 
-  function fmt(n) {
-    return '$' + Math.round(n).toLocaleString('en-US');
+const $ = id => document.getElementById(id);
+const numberIds = ['sqft-total','sqft-office','housing-cost','property-tax','utilities','insurance','hoa','repairs','phone','phone-pct','internet','internet-pct','miles-first','miles-second','salary'];
+let exampleMode = false;
+let lastResults = null;
+let started = false;
+let sending = false;
+let sent = false;
+let submissionId = null;
+let estimateRevision = 0;
+const httpsUrl = url => { try { return new URL(url).protocol === 'https:'; } catch { return false; } };
+const deliveryReady = httpsUrl(SETTINGS.formEndpoint) && SETTINGS.kitApproved && httpsUrl(SETTINGS.templateUrl) && httpsUrl(SETTINGS.reportUrl);
+
+function track(event) {
+  // Event names only. Never send names, email addresses, expense values or salary to analytics.
+  if (Array.isArray(window.dataLayer)) window.dataLayer.push({event});
+}
+function readInputs() {
+  const v = {};
+  for (const id of numberIds) {
+    const el = $(id);
+    v[id] = el.validity.badInput ? NaN : el.value.trim() === '' ? 0 : Number(el.value);
   }
-
-  function calculate() {
-    const sqftTotal = val('sqft-total');
-    const sqftOffice = val('sqft-office');
-    const bizPct = (sqftTotal > 0 && sqftOffice > 0 && sqftOffice <= sqftTotal)
-      ? sqftOffice / sqftTotal : 0;
-
-    // Show/hide business use percentage display
-    const pctDisplay = document.getElementById('biz-pct-display');
-    if (bizPct > 0) {
-      pctDisplay.style.display = 'block';
-      document.getElementById('biz-pct-val').textContent = (bizPct * 100).toFixed(1) + '%';
-    } else {
-      pctDisplay.style.display = 'none';
-    }
-
-    // Home office
-    const annualMortgage = val('mortgage') * 12;
-    const annualUtilities = val('utilities') * 12;
-    const annualInsurance = val('insurance');
-    const annualRepairs = val('repairs');
-    const totalHomeExpenses = annualMortgage + annualUtilities + annualInsurance + annualRepairs;
-    const homeReimb = totalHomeExpenses * bizPct;
-
-    // Phone
-    const phonePct = val('phone-pct') / 100;
-    const phoneReimb = val('phone') * 12 * phonePct;
-
-    // Internet
-    const internetPct = val('internet-pct') / 100;
-    const internetReimb = val('internet') * 12 * internetPct;
-
-    // Mileage
-    const mileageReimb = val('miles') * MILEAGE_RATE;
-
-    const total = homeReimb + phoneReimb + internetReimb + mileageReimb;
-    const savings = total * taxRate;
-    const overBase = document.getElementById('over-wage-base').checked;
-    const payroll = total * (overBase ? FICA_MEDICARE : FICA_FULL);
-    lastResults = { home: homeReimb, phone: phoneReimb, internet: internetReimb, mileage: mileageReimb,
-                    total: total, monthly: total / 12, savings: savings, payroll: payroll, bracket: taxRate };
-
-    document.getElementById('r-home').textContent = fmt(homeReimb);
-    document.getElementById('r-phone').textContent = fmt(phoneReimb);
-    document.getElementById('r-internet').textContent = fmt(internetReimb);
-    document.getElementById('r-mileage').textContent = fmt(mileageReimb);
-    document.getElementById('r-total').textContent = fmt(total);
-    document.getElementById('r-savings').textContent = fmt(savings);
-    document.getElementById('r-payroll').textContent = fmt(payroll);
-    document.getElementById('r-monthly-line').textContent = total > 0
-      ? 'Based on your numbers, that\'s about ' + fmt(total / 12) + ' a month.' : '';
+  for (const id of ['include-home','include-phone','include-mileage','office-qualified']) v[id] = $(id).checked;
+  v.entity = $('entity').value;
+  v.housing = $('housing').value;
+  v.bracket = $('bracket').value === '' ? null : Number($('bracket').value);
+  v.salaryProvided = $('salary').value.trim() !== '' || $('salary').validity.badInput;
+  v.phonePctProvided = $('phone-pct').value.trim() !== '';
+  v.internetPctProvided = $('internet-pct').value.trim() !== '';
+  return v;
+}
+function setGroupEnabled(group, enabled) {
+  $(group).classList.toggle('disabled-inputs',!enabled);
+  $(group).querySelectorAll('input,select').forEach(el => { el.disabled = !enabled; });
+}
+function render() {
+  const v = readInputs();
+  const r = Engine.calculate(v);
+  lastResults = r;
+  $('housing-label').textContent = v.housing === 'rent' ? 'Monthly rent' : 'Monthly mortgage interest';
+  $('housing-hint').textContent = v.housing === 'rent' ? 'Use rent you pay personally.' : 'Interest only. Leave out mortgage principal and escrow deposits.';
+  $('property-tax-field').hidden = v.housing === 'rent';
+  setGroupEnabled('home-fields',v['include-home']);
+  setGroupEnabled('phone-fields',v['include-phone']);
+  setGroupEnabled('mileage-fields',v['include-mileage']);
+  for (const group of ['home','phone','mileage','salary']) {
+    $(group+'-error').hidden = !r.errors[group];
+    $(group+'-error').textContent = r.errors[group] || '';
   }
-
-  // Slider sync
-  document.getElementById('phone-pct').addEventListener('input', function() {
-    document.getElementById('phone-pct-val').textContent = this.value + '%';
-    calculate();
-  });
-  document.getElementById('internet-pct').addEventListener('input', function() {
-    document.getElementById('internet-pct-val').textContent = this.value + '%';
-    calculate();
-  });
-
-  // Tax bracket buttons
-  document.querySelectorAll('.bracket-btn').forEach(btn => {
-    btn.addEventListener('click', function() {
-      document.querySelectorAll('.bracket-btn').forEach(b => b.classList.remove('active'));
-      this.classList.add('active');
-      taxRate = parseFloat(this.dataset.rate);
-      calculate();
-    });
-  });
-
-  // All number inputs
-  document.querySelectorAll('input[type="number"]').forEach(input => {
-    input.addEventListener('input', calculate);
-  });
-
-  document.getElementById('over-wage-base').addEventListener('change', calculate);
-
-  // Kit links: real links when set, "coming soon" otherwise
-  function activateKitLink(el) {
-    const url = KIT_LINKS[el.dataset.kit];
-    if (url) {
-      const a = document.createElement('a');
-      a.className = 'step-link'; a.href = url; a.textContent = el.textContent + ' \u2192';
-      el.replaceWith(a);
-    } else {
-      el.className = 'soon'; el.textContent = el.textContent + ' (link coming soon)';
-    }
+  for (const id of numberIds) {
+    const group = id === 'salary' ? 'salary' : ['phone','phone-pct','internet','internet-pct'].includes(id) ? 'phone' : id.startsWith('miles') ? 'mileage' : 'home';
+    $(id).setAttribute('aria-invalid',r.errors[group] ? 'true':'false');
+    $(id).setAttribute('aria-describedby',group+'-error');
   }
-  document.querySelectorAll('.kit-link:not([hidden])').forEach(activateKitLink);
-
-  // The expense report unlocks after the email form is sent
-  function unlockReport() {
-    document.getElementById('report-locked').remove();
-    const el = document.getElementById('report-link');
-    el.hidden = false;
-    activateKitLink(el);
-    const url = KIT_LINKS.report;
-    if (url) window.open(url, '_blank');
-  }
-
-  // Email form
-  document.getElementById('email-form').addEventListener('submit', async function(e) {
-    e.preventDefault();
-    const msg = document.getElementById('email-msg');
-    const name = document.getElementById('first-name').value.trim();
-    const email = document.getElementById('email').value.trim();
-    msg.style.display = 'block';
-    if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      msg.style.color = '#F04923';
-      msg.textContent = 'Please enter your first name and a valid email address.';
-      return;
-    }
-    if (!FORM_ENDPOINT) {
-      msg.style.color = '#5b6676';
-      msg.textContent = 'Preview only: this form isn\'t connected yet, so nothing was sent. The download link below is unlocked so you can see how it works.';
-      if (document.getElementById('report-locked')) unlockReport();
-      return;
-    }
-    try {
-      const r = Math.round;
-      await fetch(FORM_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          first_name: name, email: email, source: 'Accountable Plan Calculator',
-          annual_reimbursement: r(lastResults.total), monthly_reimbursement: r(lastResults.monthly),
-          income_tax_savings: r(lastResults.savings), payroll_tax_savings: r(lastResults.payroll),
-          home_office: r(lastResults.home), phone: r(lastResults.phone),
-          internet: r(lastResults.internet), mileage: r(lastResults.mileage)
-        })
-      });
-      msg.style.color = '#1F2536';
-      msg.textContent = 'Done! Your download is below, and your results are on the way to your inbox.';
-      if (document.getElementById('report-locked')) unlockReport();
-      this.querySelector('button').disabled = true;
-    } catch (err) {
-      msg.style.color = '#F04923';
-      msg.textContent = 'Something went wrong. Please try again.';
-    }
-  });
-
-  // Initial calculation
-  calculate();
+  $('biz-pct-display').textContent = r.pct > 0 && !r.errors.home ? 'Business-use share: '+(r.pct*100).toFixed(1)+'% of eligible whole-home costs.' : 'Your business-use percentage appears here.';
+  $('example-note').hidden = !exampleMode;
+  $('result-status').textContent = exampleMode ? 'Example' : 'Your numbers';
+  $('use-own-numbers').hidden = !exampleMode;
+  $('entity-note').hidden = v.entity === 's';
+  $('entity-note').textContent = v.entity === 'c' ? 'You can estimate expenses here. Your corporate and personal tax effects need a separate CPA review.' : 'This calculator is for W-2 owner-employees of corporations. Ask your advisor about direct deductions or your entity-specific reimbursement rules.';
+  $('bracket-field').hidden = v.entity !== 's';
+  $('tax-assumption').hidden = v.entity !== 's';
+  $('tax-intro').textContent = v.entity === 's' ? 'For an S corp owner, your federal marginal rate gives a rough starting point. You can leave this blank and still see your reimbursement estimate.' : v.entity === 'c' ? 'C corp tax effects depend on both the corporation and the owner. This calculator shows expenses only for C corp owners.' : 'A different tax structure needs a different calculation. Discuss your expenses with your tax advisor.';
+  const format = r.eligible ? Engine.money : () => 'Not applicable';
+  for (const key of ['home','phone','internet','mileage','total','monthly']) $('r-'+key).textContent = format(r[key]);
+  $('mobile-total').textContent = r.eligible ? Engine.money(r.total) : 'Not applicable';
+  $('home-preview').textContent = !v['include-home'] ? 'Skipped' : r.errors.home ? 'Check inputs' : r.homePending ? 'Confirm eligibility' : r.home > 0 ? Engine.money(r.home)+'/yr' : 'Optional';
+  $('phone-preview').textContent = !v['include-phone'] ? 'Skipped' : r.errors.phone ? 'Check inputs' : r.phone+r.internet > 0 ? Engine.money(r.phone+r.internet)+'/yr' : 'Optional';
+  $('mileage-preview').textContent = !v['include-mileage'] ? 'Skipped' : r.errors.mileage ? 'Check inputs' : r.mileage > 0 ? Engine.money(r.mileage)+'/yr' : 'Optional';
+  $('r-savings').textContent = !r.eligible ? 'Not applicable' : v.entity === 'c' ? 'CPA review needed' : r.savings === null ? 'Choose a tax rate' : Engine.money(r.savings);
+  $('r-tax-note').textContent = r.savings === null ? 'A reimbursement repays an expense. The tax reduction is a separate estimate, not extra reimbursement.' : 'At your selected '+Math.round(r.bracket*100)+'% rate, before QBI, itemized deduction adjustments and other effects. Actual savings may be lower.';
+  const warnings = [];
+  if (!r.eligible) warnings.push('Reimbursement amounts are not calculated for this tax structure.');
+  if (Object.keys(r.errors).some(k=>k!=='salary')) warnings.push('Check the flagged inputs. Affected categories are excluded from this estimate.');
+  if (r.homePending) warnings.push('Home office is excluded until you confirm the eligibility statement.');
+  $('result-warning').hidden = !warnings.length;
+  $('result-warning').textContent = warnings.join(' ');
+  $('result-context').textContent = !r.eligible ? 'Choose S corporation or C corporation if that is your tax treatment.' : r.total > 0 ? 'Based on '+(exampleMode?'the example':'your entered')+' costs. This repays expenses you already paid; it is not the amount of tax saved.' : 'Enter your expenses to see what your company could pay you back.';
+  $('kit-personalized').textContent = r.eligible && r.total > 0 ? (exampleMode?'This example comes to ':'Your estimate comes to ')+Engine.money(r.monthly)+' per month on average. Keep the breakdown and get the tools to document eligible expenses.' : 'Keep your estimate and get the tools to take the next step.';
+  $('payroll-results').hidden = r.payroll === null;
+  if (r.payroll !== null) { $('r-payroll-employee').textContent=Engine.money(r.payrollEach);$('r-payroll-employer').textContent=Engine.money(r.payrollEach);$('r-payroll').textContent=Engine.money(r.payroll); }
+  const blocked = !r.eligible || Object.keys(r.errors).length > 0 || r.homePending || r.total === 0 || exampleMode;
+  $('lead-fields').disabled = !deliveryReady || blocked || sending || sent;
+  $('availability').hidden = deliveryReady && !blocked;
+  if (deliveryReady && blocked) $('availability').textContent = exampleMode ? 'Replace the example with your own numbers before requesting personalized results.' : 'Enter your expenses and resolve any flagged inputs before requesting personalized results.';
+  if (!deliveryReady) $('availability').textContent = 'Email delivery and kit downloads are being prepared. You can print or save your estimate now.';
+  $('print-assumptions').textContent = '2026 '+(exampleMode?'illustrative example':'estimate')+'. Tax structure: '+(v.entity==='s'?'S corporation':v.entity==='c'?'C corporation':'other')+'. '+(r.bracket?'Selected marginal federal rate: '+Math.round(r.bracket*100)+'%. ':'')+'Mileage rates: $0.725 January–June and $0.76 July–December. '+warnings.join(' ');
+}
+function onInput() {
+  estimateRevision++;
+  submissionId=null;
+  if (!started) { started=true;track('accountable_plan_calculator_started'); }
+  if (sent) { sent=false;submissionId=null;$('email-msg').textContent='Your estimate changed. Submit again to receive the updated results.';$('download-links').hidden=true; }
+  render();
+}
+for (const id of numberIds.concat(['entity','housing','bracket','include-home','include-phone','include-mileage','office-qualified'])) $(id).addEventListener('input',onInput);
+$('load-example').addEventListener('click',()=>{
+  for (const id of numberIds) $(id).value='';
+  const example={'sqft-total':2400,'sqft-office':200,'housing-cost':2600,'property-tax':7200,utilities:350,insurance:1800,hoa:0,repairs:1200,phone:120,'phone-pct':75,internet:80,'internet-pct':80,'miles-first':2500,'miles-second':2500,salary:100000};
+  for (const [id,value] of Object.entries(example)) $(id).value=value;
+  for (const id of ['include-home','include-phone','include-mileage','office-qualified']) $(id).checked=true;
+  $('entity').value='s';$('housing').value='own';$('bracket').value='0.32';
+  exampleMode=true;sent=false;submissionId=null;$('download-links').hidden=true;$('email-msg').textContent='';
+  estimateRevision++;
+  render();track('accountable_plan_example_loaded');$('results').scrollIntoView({block:'start'});
+});
+function clearExample() {
+  for (const id of numberIds) $(id).value='';
+  $('office-qualified').checked=false;$('bracket').value='';exampleMode=false;sent=false;submissionId=null;
+  estimateRevision++;
+  $('email-msg').textContent='';$('download-links').hidden=true;render();$('calculator').scrollIntoView({block:'start'});$('sqft-total').focus({preventScroll:true});
+}
+$('clear-example').addEventListener('click',clearExample);
+$('use-own-numbers').addEventListener('click',clearExample);
+// Once an example is being edited, keep the example label until every sample value is cleared.
+// This prevents mixed real/sample data from being sent as a personal estimate.
+function printEstimate() { render();track('accountable_plan_results_printed');window.print(); }
+$('print-results').addEventListener('click',printEstimate);
+$('print-kit').addEventListener('click',printEstimate);
+$('work-with-laura').addEventListener('click',()=>track('accountable_plan_tax_planning_clicked'));
+function summaryFor(r) {
+  return ['Your 2026 reimbursement estimate','Annual reimbursement: '+Engine.money(r.total),'Monthly average: '+Engine.money(r.monthly),'Home office: '+Engine.money(r.home),'Cell phone: '+Engine.money(r.phone),'Internet: '+Engine.money(r.internet),'Mileage: '+Engine.money(r.mileage),r.savings===null?'Federal income tax effect: CPA review needed':'Illustrative federal income tax reduction: '+Engine.money(r.savings)+' at '+Math.round(r.bracket*100)+'%, before QBI, itemized deduction and other adjustments.','This is a planning estimate, not an approved reimbursement. Keep receipts and mileage logs and follow your plan deadlines.','Plan template: '+SETTINGS.templateUrl,'Expense report and mileage log: '+SETTINGS.reportUrl].join('\n');
+}
+$('email-form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if (sending || sent) return;
+  render();
+  if ($('lead-fields').disabled || !$('email-form').reportValidity()) return;
+  const name=$('first-name').value.trim();const email=$('email').value.trim();
+  if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !$('consent').checked) { $('email-msg').textContent='Enter your first name and a valid email, then confirm your email preference.';return; }
+  const snapshot={...lastResults};
+  const inputSnapshot=readInputs();
+  const requestRevision=estimateRevision;
+  submissionId ||= crypto.randomUUID();
+  const payload={first_name:name,email,source:'Accountable Plan Calculator',calculator_version:SETTINGS.version,tax_year:2026,entity:snapshot.entity,annual_reimbursement:Math.round(snapshot.total*100)/100,monthly_reimbursement:Math.round(snapshot.monthly*100)/100,income_tax_savings:snapshot.savings===null?null:Math.round(snapshot.savings*100)/100,payroll_tax_savings:snapshot.payroll===null?null:Math.round(snapshot.payroll*100)/100,payroll_comparison_is_optional:true,home_office:snapshot.home,phone:snapshot.phone,internet:snapshot.internet,mileage:snapshot.mileage,federal_marginal_rate:snapshot.bracket,mileage_jan_jun:inputSnapshot['miles-first'],mileage_jul_dec:inputSnapshot['miles-second'],consent:true,consent_text:'Results, kit and Laura business-owner tax emails; unsubscribe anytime.',consent_timestamp:new Date().toISOString(),submission_id:submissionId,result_summary:summaryFor(snapshot)};
+  sending=true;render();$('send-kit').textContent='Sending…';$('email-msg').textContent='Sending your request…';$('email-msg').className='form-message';
+  const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),20000);
+  try {
+    const response=await fetch(SETTINGS.formEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:controller.signal});
+    if (!response.ok) throw new Error('Request rejected');
+    sent=estimateRevision===requestRevision;
+    $('email-msg').className='form-message success';$('email-msg').textContent=sent?'Your request was received. Your kit links are below. Watch your inbox for your results.':'Your submitted estimate was received. Your numbers changed while it was sending. Submit again to receive the updated results.';
+    const links=$('download-links');links.replaceChildren();
+    for (const [label,url] of [['Download the plan template',SETTINGS.templateUrl],['Download the expense report + mileage log',SETTINGS.reportUrl]]) {const a=document.createElement('a');a.href=url;a.textContent=label;a.target='_blank';a.rel='noopener';links.append(a);}
+    links.hidden=false;track('accountable_plan_kit_requested');
+  } catch (err) {
+    $('email-msg').className='form-message error';$('email-msg').textContent=err.name==='AbortError'?'The request timed out. It may have reached us. Try again with the same details, or print your estimate.':'We could not confirm your request. Try again, or print your estimate while you contact MyCPAPro.';
+  } finally {clearTimeout(timeout);sending=false;$('send-kit').textContent=sent?'Request received':'Send my results + free kit';render();}
+});
+render();
 </script>
 </body>
 </html>
