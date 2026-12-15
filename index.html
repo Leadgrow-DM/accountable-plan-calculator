@@ -99,16 +99,19 @@
     .field { display: flex; flex-direction: column; gap: 6px; }
     .field.full, .divider.full { grid-column: 1 / -1; }
     .hero h1 { text-wrap: balance; }
+    input::placeholder { color: #7a8494; }
+    .locked { display: inline-block; margin-top: 8px; font-size: 13px; color: #2d3748; font-weight: 600; }
+    .locked a { color: #F04923; }
 
     label {
       font-size: 13px;
       font-weight: 600;
-      color: #4a5568;
+      color: #2d3748;
       letter-spacing: 0.3px;
     }
     .field-note {
       font-size: 12px;
-      color: #5b6676;
+      color: #2d3748;
       margin-top: 2px;
     }
 
@@ -124,7 +127,7 @@
     .input-prefix, .input-suffix {
       padding: 0 12px;
       background: #f7f8fa;
-      color: #6b7280;
+      color: #2d3748;
       font-size: 14px;
       font-weight: 600;
       height: 44px;
@@ -226,7 +229,7 @@
       font-family: 'Montserrat', sans-serif;
       font-weight: 700;
       font-size: 14px;
-      color: #6b7280;
+      color: #2d3748;
       cursor: pointer;
       text-align: center;
       transition: all 0.15s;
@@ -395,7 +398,7 @@
       border-top: 5px solid #B3A276;
     }
     .email-card h3 { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 20px; color: #1F2536; margin-bottom: 6px; }
-    .email-card p { font-size: 14px; color: #4a5568; margin-bottom: 18px; line-height: 1.6; }
+    .email-card p { font-size: 14px; color: #2d3748; margin-bottom: 18px; line-height: 1.6; }
     .email-row { display: grid; grid-template-columns: 1fr 1.4fr auto; gap: 10px; }
     .email-row input {
       border: 1.5px solid #dde2ea; border-radius: 10px; padding: 13px 14px;
@@ -408,7 +411,7 @@
       padding: 13px 22px; cursor: pointer; white-space: nowrap;
     }
     .email-btn:hover { background: #d63d1a; }
-    .email-note { font-size: 12px; color: #5b6676; margin-top: 10px; }
+    .email-note { font-size: 12px; color: #2d3748; margin-top: 10px; }
     .email-msg { margin-top: 14px; font-size: 14px; font-weight: 600; color: #1F2536; display: none; }
     @media (max-width: 640px) { .email-row { grid-template-columns: 1fr; } }
 
@@ -433,16 +436,16 @@
       display: flex; align-items: center; justify-content: center;
     }
     .step h4 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 15px; color: #1F2536; margin-bottom: 4px; }
-    .step p { font-size: 14px; color: #4a5568; line-height: 1.55; }
+    .step p { font-size: 14px; color: #2d3748; line-height: 1.55; }
     .step a.step-link { display: inline-block; margin-top: 8px; color: #F04923; font-weight: 700; text-decoration: none; font-size: 14px; }
     .step a.step-link:hover { text-decoration: underline; }
-    .step .soon { display: inline-block; margin-top: 8px; font-size: 13px; color: #5b6676; font-style: italic; }
+    .step .soon { display: inline-block; margin-top: 8px; font-size: 13px; color: #2d3748; font-style: italic; }
 
     /* DISCLAIMER */
     .disclaimer {
       text-align: center;
       font-size: 12px;
-      color: #5b6676;
+      color: #2d3748;
       max-width: 640px;
       margin: 24px auto 0;
       line-height: 1.6;
@@ -602,7 +605,7 @@
   <div class="card">
     <div class="card-header"><h2>Your Federal Tax Bracket</h2></div>
     <div class="card-body">
-      <p style="font-size:13px;color:#6b7280;margin-bottom:16px">Used to estimate your annual tax savings. Select your approximate federal marginal rate.</p>
+      <p style="font-size:13px;color: #2d3748;margin-bottom:16px">Used to estimate your annual tax savings. Select your approximate federal marginal rate.</p>
       <div class="bracket-grid">
         <button class="bracket-btn" data-rate="0.22">22%</button>
         <button class="bracket-btn" data-rate="0.24">24%</button>
@@ -665,8 +668,8 @@
 
   <!-- EMAIL CAPTURE -->
   <div class="email-card" id="email-card">
-    <h3>Email me my results and the free kit</h3>
-    <p>Get your numbers, a plan template, and a monthly expense report you can start using this month.</p>
+    <h3>Get the free expense report</h3>
+    <p>Enter your email to download the monthly expense report (Excel) and get your results emailed to you. Start using it this month.</p>
     <form id="email-form" novalidate>
       <div class="email-row">
         <input type="text" id="first-name" placeholder="First name" autocomplete="given-name" required>
@@ -694,7 +697,8 @@
       <div>
         <h4>Turn in an expense report each month</h4>
         <p>List your costs, attach receipts, and log your miles. The company pays you back, separate from payroll. <span id="r-monthly-line"></span></p>
-        <span class="kit-link" data-kit="report">Download the expense report (Excel)</span>
+        <span class="locked" id="report-locked">&#128274; <a href="#email-card">Enter your email</a> to download the expense report (Excel).</span>
+        <span class="kit-link" data-kit="report" id="report-link" hidden>Download the expense report (Excel)</span>
       </div>
     </div>
     <div class="step">
@@ -825,7 +829,7 @@
   document.getElementById('over-wage-base').addEventListener('change', calculate);
 
   // Kit links: real links when set, "coming soon" otherwise
-  document.querySelectorAll('.kit-link').forEach(el => {
+  function activateKitLink(el) {
     const url = KIT_LINKS[el.dataset.kit];
     if (url) {
       const a = document.createElement('a');
@@ -834,7 +838,18 @@
     } else {
       el.className = 'soon'; el.textContent = el.textContent + ' (link coming soon)';
     }
-  });
+  }
+  document.querySelectorAll('.kit-link:not([hidden])').forEach(activateKitLink);
+
+  // The expense report unlocks after the email form is sent
+  function unlockReport() {
+    document.getElementById('report-locked').remove();
+    const el = document.getElementById('report-link');
+    el.hidden = false;
+    activateKitLink(el);
+    const url = KIT_LINKS.report;
+    if (url) window.open(url, '_blank');
+  }
 
   // Email form
   document.getElementById('email-form').addEventListener('submit', async function(e) {
@@ -850,7 +865,8 @@
     }
     if (!FORM_ENDPOINT) {
       msg.style.color = '#5b6676';
-      msg.textContent = 'Preview only: this form isn\'t connected yet, so nothing was sent.';
+      msg.textContent = 'Preview only: this form isn\'t connected yet, so nothing was sent. The download link below is unlocked so you can see how it works.';
+      if (document.getElementById('report-locked')) unlockReport();
       return;
     }
     try {
@@ -867,7 +883,8 @@
         })
       });
       msg.style.color = '#1F2536';
-      msg.textContent = 'Done! Check your inbox for your results and the kit.';
+      msg.textContent = 'Done! Your download is below, and your results are on the way to your inbox.';
+      if (document.getElementById('report-locked')) unlockReport();
       this.querySelector('button').disabled = true;
     } catch (err) {
       msg.style.color = '#F04923';
